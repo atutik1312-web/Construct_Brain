@@ -1,0 +1,149 @@
+/* css/wizard.css — стили визарда сбора данных (Ф0)
+   Палитра — как в презентации 3D_Model/index.html (единый стиль базы). */
+
+:root{
+  --accent:#2f6f4e; --accent-dark:#255a40; --warm:#b06a34;
+  --bg:#f7f5f1; --card:#ffffff; --ink:#22252a; --muted:#6b7280;
+  --line:#e6e2da; --radius:14px; --danger:#b3392f;
+  font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);line-height:1.55;min-height:100vh;
+  display:flex;flex-direction:column}
+button{font-family:inherit}
+code{background:#f0ede7;border-radius:5px;padding:1px 5px;font-size:.92em}
+
+/* ---------- Шапка и прогресс ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:900px;margin:0 auto;padding:10px 20px;display:flex;
+  align-items:center;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:var(--accent);
+  color:#fff;display:grid;place-items:center;font-size:17px}
+.logo small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+.progress{flex:1;min-width:180px;display:flex;gap:5px}
+.progress .dot{flex:1;height:6px;border-radius:3px;background:var(--line);
+  transition:.2s;position:relative}
+.progress .dot.done{background:var(--accent)}
+.progress .dot.cur{background:var(--warm)}
+.progress .dot span{position:absolute;top:12px;left:50%;transform:translateX(-50%);
+  font-size:10px;color:var(--muted);white-space:nowrap;opacity:0;transition:.2s}
+.progress .dot.cur span{opacity:1}
+
+/* ---------- Кнопки ---------- */
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
+  padding:9px 18px;border-radius:999px;font-weight:600;font-size:14px;
+  border:none;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--accent-dark)}
+.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.btn.ghost:hover{background:#f0f6f2}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.small{padding:6px 14px;font-size:13px}
+.btn.warm{background:var(--warm)}
+.btn.warm:hover{background:#95582a}
+
+/* ---------- Основная область ---------- */
+main{flex:1;max-width:900px;width:100%;margin:0 auto;padding:28px 20px 40px}
+.screen{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+h1{font-size:28px;margin-bottom:10px}
+h2{font-size:22px;margin-bottom:6px}
+.step-goal{color:var(--muted);margin-bottom:18px;max-width:720px}
+.hint{font-size:12px;color:var(--muted)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;margin-bottom:16px}
+.card h3{font-size:15px;margin-bottom:12px;color:var(--warm);
+  letter-spacing:.04em;text-transform:uppercase}
+
+/* ---------- Поля ---------- */
+.field{margin-bottom:16px}
+.field > label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
+.field .tip{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-bottom:6px}
+.field input[type=text],.field input[type=number],.field select,.field textarea{
+  width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;
+  font-size:14px;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.field textarea{min-height:74px;resize:vertical}
+.field .err{display:none;color:var(--danger);font-size:12px;margin-top:4px}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--danger)}
+.field.invalid .err{display:block}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+
+.checks{display:flex;flex-wrap:wrap;gap:8px 18px}
+.checks label{display:flex;align-items:center;gap:7px;font-size:14px;cursor:pointer}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent)}
+
+/* ---------- Чек-лист этапа ---------- */
+.checklist{list-style:none;font-size:13px}
+.checklist li{padding:4px 0 4px 24px;position:relative;color:var(--muted)}
+.checklist li::before{content:"○";position:absolute;left:2px;color:var(--line);font-size:15px}
+.checklist li.ok{color:var(--accent)}
+.checklist li.ok::before{content:"●";color:var(--accent)}
+
+/* ---------- Таблица помещений ---------- */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right}
+table input{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+.sum{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:14px;flex-wrap:wrap}
+.sum b{font-size:17px;color:var(--accent)}
+.sum.bad b{color:var(--danger)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.pill.ok{background:#e4f1ea;color:var(--accent)}
+.pill.bad{background:#f8e6e4;color:var(--danger)}
+
+/* ---------- Шлюз ---------- */
+.gate-ok{background:#e4f1ea;border:1px solid #bfe0cd;border-radius:var(--radius);
+  padding:16px 18px;margin-bottom:16px}
+.gate-ok b{color:var(--accent);font-size:17px}
+.gate-list{list-style:none}
+.gate-list li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid var(--line);font-size:14px}
+.gate-list li:last-child{border-bottom:none}
+.gate-list li::before{position:absolute;left:2px;top:8px;font-weight:700}
+.gate-list li.ok::before{content:"✅";color:var(--accent)}
+.gate-list li.no::before{content:"⛔";color:var(--danger)}
+.gate-list li.ok{color:var(--ink)}
+.gate-list li.no{color:var(--muted)}
+
+/* ---------- Файлы (drag&drop) ---------- */
+.drop{border:2px dashed var(--line);border-radius:var(--radius);padding:26px;
+  text-align:center;color:var(--muted);cursor:pointer;transition:.2s;background:#fff}
+.drop:hover,.drop.over{border-color:var(--accent);background:#f4f9f6;color:var(--accent)}
+.filelist{list-style:none;margin-top:12px}
+.filelist li{display:flex;gap:10px;align-items:center;padding:8px 10px;
+  background:#fff;border:1px solid var(--line);border-radius:9px;margin-bottom:8px;
+  font-size:13px;flex-wrap:wrap}
+.filelist li .fname{font-weight:600;flex:1;min-width:160px;word-break:break-all}
+.filelist li select{padding:5px 8px;border:1px solid var(--line);border-radius:7px;font-size:13px}
+.filelist li .del{border:none;background:#f8e6e4;color:var(--danger);border-radius:7px;
+  padding:5px 10px;cursor:pointer;font-size:13px}
+
+/* ---------- Экспорт ---------- */
+.exports{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.after{background:#fbf6ef;border:1px solid #ead9c4;border-radius:10px;
+  padding:14px 16px;margin-top:16px;font-size:14px}
+.after ol{margin:8px 0 0 20px}
+.after li{margin-bottom:4px}
+
+/* ---------- Навигация ---------- */
+.foot{background:#fff;border-top:1px solid var(--line);position:sticky;bottom:0}
+.foot-in{max-width:900px;margin:0 auto;padding:12px 20px;display:flex;
+  justify-content:space-between;gap:12px;align-items:center}
+.foot .step-label{font-size:13px;color:var(--muted)}
+
+/* ---------- Приветствие ---------- */
+.welcome ul{margin:12px 0 12px 20px}
+.welcome li{margin-bottom:5px}
+.example-box{background:#f4f9f6;border:1px solid #cfe6da;border-radius:var(--radius);
+  padding:16px 18px;margin:16px 0}
+@media(max-width:640px){
+  h1{font-size:23px}
+  .progress .dot span{display:none}
+}

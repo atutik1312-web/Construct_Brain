@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Презентация проекта «Семейный» 80 м² — каркасный дом</title>
+
+<!-- 1. Стили презентации (шапка, секции, таблицы, футер) -->
+<style>
+  :root{
+    --accent:#2f6f4e; --accent-dark:#255a40; --warm:#b06a34;
+    --bg:#f7f5f1; --card:#ffffff; --ink:#22252a; --muted:#6b7280;
+    --line:#e6e2da; --radius:14px;
+    font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);line-height:1.55}
+  img{max-width:100%}
+  a{color:var(--accent)}
+
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;
+    align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700}
+  .logo-mark{width:34px;height:34px;border-radius:9px;background:var(--accent);
+    color:#fff;display:grid;place-items:center;font-size:16px}
+  .logo small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+  .topbar .proj{flex:1;min-width:220px}
+  .topbar .proj b{font-size:15px}
+  .topbar .proj span{display:block;font-size:12px;color:var(--muted)}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
+    padding:9px 18px;border-radius:999px;font-weight:600;font-size:14px;
+    border:none;cursor:pointer;transition:.2s}
+  .btn:hover{background:var(--accent-dark)}
+  .btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+
+  main{max-width:1120px;margin:0 auto;padding:0 20px}
+  section{margin:44px 0}
+  h2{font-size:26px;margin-bottom:6px}
+  h2 .num{color:var(--warm);font-size:16px;display:block;font-weight:600;letter-spacing:.08em}
+  .sub{color:var(--muted);margin-bottom:20px;max-width:760px}
+
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .metric{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 16px}
+  .metric b{display:block;font-size:22px;color:var(--accent)}
+  .metric span{font-size:12px;color:var(--muted)}
+
+  .grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+  @media(max-width:860px){.grid2{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  tr:last-child td{border-bottom:none}
+  td.num,th.num{text-align:right}
+
+  .timeline{list-style:none;counter-reset:step}
+  .timeline li{counter-increment:step;position:relative;padding:0 0 16px 34px;font-size:14px}
+  .timeline li::before{content:counter(step);position:absolute;left:0;top:0;
+    width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;
+    font-size:12px;font-weight:700;display:grid;place-items:center}
+  .timeline li::after{content:"";position:absolute;left:10px;top:24px;bottom:0;
+    width:2px;background:var(--line)}
+  .timeline li:last-child::after{display:none}
+  .timeline b{display:block}
+
+  .disclaimer{font-size:12px;color:var(--muted);background:#fbf6ef;
+    border:1px solid #ead9c4;border-radius:10px;padding:10px 14px;margin-top:12px}
+
+  /* Галерея рендеров (Ф6, версия 1.22): превью 2×2, зум — опция (лайтбокс) */
+  .renders-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media(max-width:860px){.renders-grid{grid-template-columns:1fr}}
+  .render-item{position:relative;margin:0;border-radius:var(--radius);overflow:hidden;
+    border:1px solid var(--line);background:#1d2b24;cursor:zoom-in;
+    transition:transform .15s ease, box-shadow .15s ease}
+  .render-item:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .render-item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+  .render-item .zoom{position:absolute;top:8px;right:8px;width:30px;height:30px;
+    border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;
+    place-items:center;font-size:14px;pointer-events:none}
+  .render-cap{position:absolute;left:0;right:0;bottom:0;padding:20px 12px 9px;
+    background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;
+    font-size:13px;font-weight:600;pointer-events:none}
+
+  /* Галерея чертежей (Ф6, версия 1.34): сетка 3×2, листы A4 — contain,
+     подпись ПОД изображением (overlay-градиент как у рендеров закрыл бы лист) */
+  .drawings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:860px){.drawings-grid{grid-template-columns:1fr}}
+  .draw-item{margin:0;border-radius:var(--radius);overflow:hidden;
+    border:1px solid var(--line);background:#fff;cursor:zoom-in;
+    transition:transform .15s ease, box-shadow .15s ease}
+  .draw-item:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .draw-item img{display:block;width:100%;aspect-ratio:1.41/1;object-fit:contain;background:#fff}
+  .draw-item .zoom{position:absolute;top:8px;right:8px;width:30px;height:30px;
+    border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;
+    place-items:center;font-size:14px;pointer-events:none}
+  .draw-item{position:relative}
+  .draw-cap{padding:8px 12px;font-size:13px;font-weight:600;color:var(--ink);
+    background:var(--card);border-top:1px solid var(--line);pointer-events:none}
+
+  /* Лайтбокс: крупный просмотр рендера (опция) */
+  .lb{position:fixed;inset:0;background:rgba(15,18,16,.93);display:none;
+    z-index:100;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px}
+  .lb.open{display:flex}
+  .lb img{max-width:92vw;max-height:82vh;object-fit:contain;border-radius:8px}
+  .lb-cap{color:#d8e2dc;font-size:14px}
+  .lb-btn{position:absolute;border:none;background:rgba(255,255,255,.14);color:#fff;
+    border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:.2s}
+  .lb-btn:hover{background:rgba(255,255,255,.28)}
+  .lb-close{top:14px;right:16px;width:40px;height:40px;font-size:22px}
+  .lb-prev,.lb-next{top:50%;transform:translateY(-50%);width:46px;height:46px;font-size:20px}
+  .lb-prev{left:16px}.lb-next{right:16px}
+
+  .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .why .card b{display:block;color:var(--accent);margin-bottom:6px}
+
+  footer{background:#1d2b24;color:#d8e2dc;margin-top:56px;padding:34px 20px}
+  footer .in{max-width:1120px;margin:0 auto;display:flex;gap:24px;
+    flex-wrap:wrap;align-items:center;justify-content:space-between}
+  footer .cta b{display:block;font-size:18px;color:#fff;margin-bottom:6px}
+  footer .fine{font-size:12px;color:#93a79c;width:100%;border-top:1px solid #33443b;
+    padding-top:14px;margin-top:6px}
+</style>
+
+<!-- 2. Стили именно 3D-блока (общие с model.html) -->
+<link rel="stylesheet" href="css/viewer.css">
+
+<!-- 3. importmap для three.js -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="logo">
+      <div class="logo-mark">⌂</div>
+      <div>Каркасные дома<small>Подмосковье · под ключ</small></div>
+    </div>
+    <div class="proj">
+      <b id="projTitle">Проект «Семейный» — 80 м², 1 этаж</b>
+      <span id="projSub">Презентация по КП № 2026-080 · ориентиры цен от ноября 2026</span>
+    </div>
+    <a class="btn" href="#contact">Получить полное КП</a>
+  </div>
+</header>
+
+<main>
+
+<section id="about">
+  <h2><span class="num">01 · О ПРОЕКТЕ</span><span id="aboutTitle">«Семейный» — дом для постоянного проживания</span></h2>
+  <div class="grid2">
+    <div class="card">
+      <p id="aboutP1">Одноэтажный каркасный дом без лестницы — безопасно для детей и удобно для пожилых.
+      Сердце дома — кухня-гостиная 28 м² с выходом на южную террасу: готовим, обедаем и
+      отдыхаем в одном светлом пространстве. Спальни вынесены в «тихую» зону, родительская —
+      с собственным гардеробом.</p>
+      <p id="aboutP2" style="margin-top:10px">Тамбур отсекает холод, котельная и кладовая разгружают дом
+      от хозяйственного «хлама». Тёплый контур (утепление 200 мм, паро- и ветроизоляция,
+      герметичные узлы) рассчитан на постоянное проживание в Подмосковье — зимой тепло,
+      летом прохладно, а счёта за отопление остаются небольшими.</p>
+      <div class="disclaimer">Площади помещений — точные, из рабочей документации. Итоговая
+      стоимость — по смете после выбора комплектации и геологии участка.</div>
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr><th>Помещение</th><th class="num">Площадь</th></tr></thead>
+        <tbody id="roomsBody">
+          <tr><td>Кухня-гостиная</td><td class="num">28 м²</td></tr>
+          <tr><td>Спальня (родительская)</td><td class="num">15 м²</td></tr>
+          <tr><td>Гардероб</td><td class="num">4 м²</td></tr>
+          <tr><td>Детская</td><td class="num">12 м²</td></tr>
+          <tr><td>Санузел</td><td class="num">5 м²</td></tr>
+          <tr><td>Тамбур</td><td class="num">4 м²</td></tr>
+          <tr><td>Прихожая</td><td class="num">4 м²</td></tr>
+          <tr><td>Котельная</td><td class="num">4 м²</td></tr>
+          <tr><td>Кладовая/хозблок</td><td class="num">4 м²</td></tr>
+          <tr><td><b>Терраса (снаружи)</b></td><td class="num"><b>12 м²</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="facts">
+  <h2><span class="num">02 · КЛЮЧЕВЫЕ ФАКТЫ</span>Проект в цифрах</h2>
+  <div class="metrics">
+    <div class="metric"><b id="mAreaV">80 м²</b><span id="mAreaL">общая площадь</span></div>
+    <div class="metric"><b id="mFloorV">1 этаж</b><span id="mFloorL">высота потолка 2,7–2,8 м</span></div>
+    <div class="metric"><b id="mBedV">2 спальни</b><span id="mBedL">родительская + детская</span></div>
+    <div class="metric"><b>200/200/250</b><span>утепление стена/пол/чердак, мм</span></div>
+    <div class="metric"><b>6–9 мес.</b><span>срок стройки «под ключ»</span></div>
+    <div class="metric"><b id="mExtraV">4,0–5,2 млн ₽</b><span id="mExtraL">под ключ (ориентир, ноябрь 2026)</span></div>
+  </div>
+</section>
+
+<section id="drawings">
+  <h2><span class="num">03 · ЧЕРТЕЖИ</span>Полный комплект — из данных проекта</h2>
+  <p class="sub">Шесть листов: план этажа, три фасада, разрез и фундамент — те же чертежи,
+  что в рабочей документации. Кликните на лист, чтобы рассмотреть его крупнее (←/→ — листать).</p>
+
+  <div class="drawings-grid" id="drawingsGrid">
+    <figure class="draw-item" data-i="0">
+      <img src="drawings/drawing_80.svg" alt="Чертёж П-1: план этажа" loading="lazy">
+      <span class="zoom">🔍</span><figcaption class="draw-cap">П-1 · План этажа</figcaption>
+    </figure>
+    <figure class="draw-item" data-i="1">
+      <img src="drawings/drawing_80_F-1.svg" alt="Чертёж Ф-1: южный фасад" loading="lazy">
+      <span class="zoom">🔍</span><figcaption class="draw-cap">Ф-1 · Южный фасад</figcaption>
+    </figure>
+    <figure class="draw-item" data-i="2">
+      <img src="drawings/drawing_80_F-2.svg" alt="Чертёж Ф-2: северный фасад" loading="lazy">
+      <span class="zoom">🔍</span><figcaption class="draw-cap">Ф-2 · Северный фасад</figcaption>
+    </figure>
+    <figure class="draw-item" data-i="3">
+      <img src="drawings/drawing_80_F-3.svg" alt="Чертёж Ф-3: западный фасад" loading="lazy">
+      <span class="zoom">🔍</span><figcaption class="draw-cap">Ф-3 · Западный фасад</figcaption>
+    </figure>
+    <figure class="draw-item" data-i="4">
+      <img src="drawings/drawing_80_A-A.svg" alt="Чертёж Р-1: разрез А-А" loading="lazy">
+      <span class="zoom">🔍</span><figcaption class="draw-cap">Р-1 · Разрез А-А</figcaption>
+    </figure>
+    <figure class="draw-item" data-i="5">
+      <img src="drawings/Foundation_Plan.svg" alt="Чертёж ФН-1: план фундамента" loading="lazy">
+      <span class="zoom">🔍</span><figcaption class="draw-cap">ФН-1 · Фундамент</figcaption>
+    </figure>
+  </div>
+
+  <div class="disclaimer">Чертежи собраны генератором из данных проекта (<code>data/</code>)
+  и проходят валидацию — концепт-комплект для показа, не рабочая документация для стройки.</div>
+</section>
+
+<section id="model">
+  <h2><span class="num">04 · МОДЕЛЬ ДОМА</span>Посмотрите дом со всех сторон</h2>
+  <p class="sub">Вращайте модель мышью, приближайте колесом. Переключайтесь между полным видом дома
+  и видом планировки — без крыши и перекрытий.</p>
+
+  <div class="viewer">
+    <div class="viewer-tabs">
+      <button class="tab active" data-view="house">Дом</button>
+      <button class="tab" data-view="plan">Планировка</button>
+
+      <div class="floor-switch" id="floorSwitch"></div>
+
+      <div class="viewer-tools">
+        <label class="tool">Фасад <span class="swatch" id="wallSwatch"></span>
+          <select id="wallColor">
+            <option value="#e8dcc8">Светлое дерево</option>
+            <option value="#c9a877">Тёмное дерево</option>
+            <option value="#9aa7ad">Серый планкен</option>
+            <option value="#f0efe9">Белый сайдинг</option>
+          </select>
+        </label>
+        <label class="tool">Кровля <span class="swatch" id="roofSwatch"></span>
+          <select id="roofColor">
+            <option value="#5a4a44">Гибкая черепица</option>
+            <option value="#8c2f2f">Металлочерепица, красная</option>
+            <option value="#37474f">Металлочерепица, графит</option>
+            <option value="#6b7a70">Фальц, зелёный</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="warn-badge" id="warnBadge"></div>
+    <div class="stage" id="stage">
+      <div class="hint" id="hint">Поверните модель: перетащите мышью</div>
+    </div>
+
+    <div class="legend" id="legend"></div>
+  </div>
+</section>
+
+<section id="renders">
+  <h2><span class="num">05 · РЕНДЕРЫ</span>Как дом выглядит — четыре ракурса</h2>
+  <p class="sub">Юго-восток, юг, север и вид сверху на планировку. Кликните на изображение,
+  чтобы рассмотреть его крупнее (стрелками ←/→ можно листать ракурсы).</p>
+
+  <div class="renders-grid" id="rendersGrid">
+    <figure class="render-item" data-i="0">
+      <img src="renders/render_01.jpg" alt="Рендер дома: вид с юго-востока" loading="lazy">
+      <span class="zoom">🔍</span><figcaption class="render-cap">Юго-восток</figcaption>
+    </figure>
+    <figure class="render-item" data-i="1">
+      <img src="renders/render_02.jpg" alt="Рендер дома: вид с юга" loading="lazy">
+      <span class="zoom">🔍</span><figcaption class="render-cap">Юг</figcaption>
+    </figure>
+    <figure class="render-item" data-i="2">
+      <img src="renders/render_03.jpg" alt="Рендер дома: вид с севера" loading="lazy">
+      <span class="zoom">🔍</span><figcaption class="render-cap">Север</figcaption>
+    </figure>
+    <figure class="render-item" data-i="3">
+      <img src="renders/render_04.jpg" alt="Рендер: планировка дома сверху" loading="lazy">
+      <span class="zoom">🔍</span><figcaption class="render-cap">Планировка</figcaption>
+    </figure>
+  </div>
+
+  <div class="disclaimer">Все изображения — концепт-визуализация (нейросеть по геометрии модели):
+  интерьер и окружение придуманы, чертежи и данные проекта — истина в <code>data/</code>.</div>
+</section>
+
+<section id="kp">
+  <h2><span class="num">06 · ВЫЖИМКА ИЗ КП</span>Два варианта стройки</h2>
+  <p class="sub">Вы можете выбрать готовый типовой проект или построить дом по индивидуальному плану.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <table>
+        <thead><tr><th></th><th>Вариант 1: индивидуальный</th><th id="kpVariant">Вариант 2: типовой «Семейный»</th></tr></thead>
+        <tbody>
+          <tr><td>Срок проекта</td><td>3–6 недель</td><td>1–3 недели (адаптация)</td></tr>
+          <tr><td>Бюджет</td><td>по индивидуальной смете</td><td id="kpBudget">4,0–5,2 млн ₽ (ориентир)</td></tr>
+          <tr><td>Гибкость</td><td>всё под вас</td><td>правки планировки возможны</td></tr>
+          <tr><td>Предсказуемость</td><td>смета после проекта</td><td>быстрее попадание в бюджет</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <b style="color:var(--accent)">Этапы работ</b>
+      <ol class="timeline" style="margin-top:12px">
+        <li><b>Проект и эскиз</b>3D-визуализация, адаптация под участок</li>
+        <li><b>Фундамент</b>сваи + ростверк (после геологии)</li>
+        <li><b>Каркас и кровля</b>коробка с кровлей — 6–10 недель</li>
+        <li><b>Изоляция и закрытие</b>утепление, мембраны, окна, двери</li>
+        <li><b>Инженерия</b>электрика, вода, отопление</li>
+        <li><b>Отделка и сдача</b>фасад, чистовая, пусконаладка</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <b style="color:var(--accent)">Свод сметы (ориентир, ноябрь 2026)</b>
+    <table style="margin-top:10px">
+      <thead><tr><th>Раздел</th><th class="num">Работы</th><th class="num">Материалы</th></tr></thead>
+      <tbody>
+        <tr><td>Фундамент</td><td class="num">180–260 тыс ₽</td><td class="num">150–240 тыс ₽</td></tr>
+        <tr><td>Каркас и полы</td><td class="num">300–420 тыс ₽</td><td class="num">550–750 тыс ₽</td></tr>
+        <tr><td>Кровля с водостоком</td><td class="num">160–240 тыс ₽</td><td class="num">320–480 тыс ₽</td></tr>
+        <tr><td>Изоляция и закрытие коробки</td><td class="num">170–250 тыс ₽</td><td class="num">330–500 тыс ₽</td></tr>
+        <tr><td>Фасад</td><td class="num">140–220 тыс ₽</td><td class="num">180–300 тыс ₽</td></tr>
+        <tr><td>Инженерные системы</td><td class="num">400–600 тыс ₽</td><td class="num">350–550 тыс ₽</td></tr>
+        <tr><td>Внутренняя отделка</td><td class="num">650–950 тыс ₽</td><td class="num">550–850 тыс ₽</td></tr>
+        <tr><td><b>Итого «под ключ»</b></td><td class="num"><b>≈ 2,0–2,9 млн ₽</b></td><td class="num"><b>≈ 2,0–2,6 млн ₽</b></td></tr>
+      </tbody>
+    </table>
+    <div class="disclaimer">Цены ориентировочные, актуальность — ноябрь 2026, не являются
+    публичной офертой. Итог формируется сметой после выбора комплектации и геологии участка.</div>
+  </div>
+</section>
+
+<section id="why">
+  <h2><span class="num">07 · ПОЧЕМУ МЫ</span>На чём держится качество</h2>
+  <div class="why">
+    <div class="card"><b>Нормативный каркас</b>Проектируем по СП 31-105, сухая строганная
+    древесина, обшивка по норме, узлы с перфорированным крепежом.</div>
+    <div class="card"><b>Тёплый и герметичный контур</b>Утепление 200/200/250 мм, трёхслойные
+    монтажные швы, паро- и ветроизоляция с проклейкой узлов.</div>
+    <div class="card"><b>Контроль качества</b>Приёмка на контрольных точках, фотофиксация узлов,
+    тепловизионный контроль зимой по запросу.</div>
+    <div class="card"><b>Прозрачная смета</b>Работы и материалы отдельными строками, график
+    этапов с контрольными точками, без «скрытых» позиций.</div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="in">
+    <div class="cta">
+      <b>Следующий шаг</b>
+      <span style="font-size:14px">Пришлите данные участка — пришлём посадку дома и точный расчёт за 3 дня.</span>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn" href="tel:+70000000000">Позвонить</a>
+      <a class="btn ghost" href="mailto:info@example.com">Написать</a>
+    </div>
+    <div class="fine">Презентация носит информационный характер и не является публичной офертой.
+    Цены — ориентировочные (ноябрь 2026) и уточняются при расчёте полного коммерческого предложения.</div>
+  </div>
+</footer>
+
+<!-- 4. Лайтбокс рендеров (зум-опция): открытие/закрытие — js/presentation.js -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Крупный просмотр рендера">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Закрыть">×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Предыдущий ракурс">←</button>
+  <img id="lbImg" src="" alt="">
+  <div class="lb-cap" id="lbCap"></div>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Следующий ракурс">→</button>
+</div>
+
+<!-- 5. Точка входа 3D-модуля (данные — в data/project-data.js; ?data=<имя> — другой проект) -->
+<!-- 6. Тексты презентации по данным проекта (Ф6): ?data=<имя> подставляет данные -->
+<script type="module" src="js/presentation.js"></script>
+<script type="module" src="js/viewer.js"></script>
+</body>
+</html>

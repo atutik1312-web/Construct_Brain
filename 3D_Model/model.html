@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D-модель «Семейный» 80 м² — просмотрщик</title>
+
+<!-- Общие CSS-переменные (нужны для css/viewer.css) -->
+<style>
+  :root{
+    --accent:#2f6f4e; --accent-dark:#255a40;
+    --bg:#f7f5f1; --card:#ffffff; --ink:#22252a; --muted:#6b7280;
+    --line:#e6e2da; --radius:14px;
+    font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);line-height:1.55;padding:20px}
+  .page-head{max-width:1120px;margin:0 auto 16px;display:flex;align-items:center;
+    gap:14px;flex-wrap:wrap}
+  .page-head .logo-mark{width:34px;height:34px;border-radius:9px;background:var(--accent);
+    color:#fff;display:grid;place-items:center;font-size:16px}
+  .page-head b{font-size:16px}
+  .page-head span{display:block;font-size:12px;color:var(--muted)}
+  .page-head .note{margin-left:auto;font-size:12px;color:var(--muted);
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+  .wrap{max-width:1120px;margin:0 auto}
+</style>
+
+<link rel="stylesheet" href="css/viewer.css">
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<div class="page-head">
+  <div class="logo-mark">⌂</div>
+  <div>
+    <b>Проект «Семейный» — 80 м², 1 этаж</b>
+    <span>Чистая 3D-модель без текстов презентации · данные: data/project-data.js</span>
+  </div>
+  <a class="note" href="index.html">Полная презентация →</a>
+</div>
+
+<div class="wrap">
+  <div class="viewer">
+    <div class="viewer-tabs">
+      <button class="tab active" data-view="house">Дом</button>
+      <button class="tab" data-view="plan">Планировка</button>
+
+      <div class="floor-switch" id="floorSwitch"></div>
+
+      <div class="viewer-tools">
+        <label class="tool">Фасад <span class="swatch" id="wallSwatch"></span>
+          <select id="wallColor">
+            <option value="#e8dcc8">Светлое дерево</option>
+            <option value="#c9a877">Тёмное дерево</option>
+            <option value="#9aa7ad">Серый планкен</option>
+            <option value="#f0efe9">Белый сайдинг</option>
+          </select>
+        </label>
+        <label class="tool">Кровля <span class="swatch" id="roofSwatch"></span>
+          <select id="roofColor">
+            <option value="#5a4a44">Гибкая черепица</option>
+            <option value="#8c2f2f">Металлочерепица, красная</option>
+            <option value="#37474f">Металлочерепица, графит</option>
+            <option value="#6b7a70">Фальц, зелёный</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="warn-badge" id="warnBadge"></div>
+    <div class="stage" id="stage">
+      <div class="hint" id="hint">Поверните модель: перетащите мышью</div>
+    </div>
+
+    <div class="legend" id="legend"></div>
+  </div>
+</div>
+
+<script type="module" src="js/viewer.js"></script>
+</body>
+</html>

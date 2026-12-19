@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5.4 -7 13.4 8.5" width="1000"
+     font-family="Arial, sans-serif">
+  <style>
+    .wall{fill:#e8dcc8;stroke:#1a1a1a;stroke-width:.025}
+    .roof{fill:#5a4a44;stroke:#1a1a1a;stroke-width:.025}
+    .rooffill,.rfill{fill:#5a4a44;stroke:#1a1a1a;stroke-width:.025}
+    .roofline{stroke:#5a4a44;stroke-width:.1;fill:none}
+    .ridge{fill:#3f3330;stroke:#1a1a1a;stroke-width:.02}
+    .win{fill:#bcd8e8;stroke:#1a1a1a;stroke-width:.025}
+    .door{fill:#4a3a2a;stroke:#1a1a1a;stroke-width:.025}
+    .deck{fill:#b99a6b;stroke:#1a1a1a;stroke-width:.025}
+    .step{fill:#c9a877;stroke:#1a1a1a;stroke-width:.025}
+    .rail{stroke:#6b4f33;stroke-width:.04;fill:none}
+    .bal{stroke:#6b4f33;stroke-width:.02;fill:none}
+    .post{stroke:#6b4f33;stroke-width:.06;fill:none}
+    .base{fill:#9a9a94;stroke:#1a1a1a;stroke-width:.025}
+    .floor{fill:#d8c7a8;stroke:#1a1a1a;stroke-width:.025}
+    .ground{fill:#ebe3d3}
+    .ol{stroke:#1a1a1a;stroke-width:.025;fill:none}
+    .dim{stroke:#888;stroke-width:.012;fill:none}
+    .t{font-size:.16px;fill:#333}
+    .ts{font-size:.12px;fill:#555}
+    .ttl{font-size:.24px;font-weight:700;fill:#111}
+  </style>
+  <defs>
+    <pattern id="ins" patternUnits="userSpaceOnUse" width=".14" height=".14">
+      <circle cx=".07" cy=".07" r=".03" fill="#e8a05a"/>
+    </pattern>
+    <pattern id="conc" patternUnits="userSpaceOnUse" width=".16" height=".16" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2=".16" stroke="#666" stroke-width=".025"/>
+    </pattern>
+  </defs>
+
+  <rect x="-5" y="0" width="13" height="2" class="ground"/>
+  <line x1="-5" y1="0" x2="8" y2="0" class="ol"/>
+  <g stroke="#888" stroke-width=".02" stroke-dasharray=".1 .06" fill="none">
+    <line x1="-2.965" y1="0" x2="-2.965" y2="1.8"/>
+    <line x1="0" y1="0" x2="0" y2="1.8"/>
+    <line x1="2.965" y1="0" x2="2.965" y2="1.8"/>
+  </g>
+  <rect x="-3.1149999999999998" y="-0.4" width="6.2299999999999995" height="0.4" fill="url(#conc)" class="ol"/>
+  <rect x="-2.965" y="-0.65" width="5.93" height="0.25" fill="url(#ins)" class="ol"/>
+  <text x="0" y="-0.53" text-anchor="middle" class="ts" font-size=".1">утепл. 250</text>
+  <rect x="-3.145" y="-3.55" width=".05" height="2.9" fill="#fff" class="ol"/>
+  <rect x="-3.0949999999999998" y="-3.55" width=".2" height="2.9" fill="url(#ins)" class="ol"/>
+  <rect x="-2.895" y="-3.55" width=".05" height="2.9" fill="#fff" class="ol"/>
+  <text x="-2.995" y="-2.1" text-anchor="middle" class="ts" font-size=".1" transform="rotate(-90 -2.995 -2.1)">утепл. 200</text>
+  <rect x="2.8449999999999998" y="-3.55" width=".05" height="2.9" fill="#fff" class="ol"/>
+  <rect x="2.895" y="-3.55" width=".2" height="2.9" fill="url(#ins)" class="ol"/>
+  <rect x="3.0949999999999998" y="-3.55" width=".05" height="2.9" fill="#fff" class="ol"/>
+  <line x1="-2.895" y1="-0.65" x2="2.895" y2="-0.65" class="ol"/>
+  <line x1="-2.895" y1="-3.55" x2="2.895" y2="-3.55" class="ol"/>
+  <rect x="-2.895" y="-4.05" width="5.79" height=".5" fill="url(#ins)" class="ol"/>
+  <text x="0" y="-3.75" text-anchor="middle" class="ts" font-size=".1">утепл. 250</text>
+  <polygon points="0,-6.15 -3.3649999999999998,-3.199 -3.3649999999999998,-3.029 0,-5.98" class="rfill"/>
+  <polygon points="0,-6.15 3.3649999999999998,-3.199 3.3649999999999998,-3.029 0,-5.98" class="rfill"/>
+  <rect x="-0.2" y="-6.35" width="0.4" height="0.2" class="ridge"/>
+  <text x="0" y="-4.7" text-anchor="middle" class="ts">чердак</text>
+  <rect x="2.965" y="-0.6000000000000001" width="3" height=".2" fill="#b99a6b" class="ol"/>
+  <line x1="2.965" y1="-0.6" x2="5.965" y2="-0.6" class="ol"/>
+  <line x1="5.965" y1="-.4" x2="5.965" y2="-3.005" stroke="#6b4f33" stroke-width=".06"/>
+  <line x1="5.965" y1="-.4" x2="5.965" y2="0" stroke="#6b4f33" stroke-width=".06" stroke-dasharray=".08 .06"/>
+  <polygon points="2.965,-3.55 6.29,-3.047 6.29,-2.907 2.965,-3.41" class="rfill"/>
+  <text x="5.15" y="-3.55" text-anchor="middle" class="ts">навес</text>
+  <line x1="-2.965" y1="0.6" x2="2.965" y2="0.6" class="dim"/><line x1="-2.965" y1="0.53" x2="-2.965" y2="0.67" class="dim"/><line x1="2.965" y1="0.53" x2="2.965" y2="0.67" class="dim"/>
+  <line x1="-3.3" y1="-0.65" x2="-3.3" y2="-3.55" class="dim"/><line x1="-3.37" y1="-0.65" x2="-3.23" y2="-0.65" class="dim"/><line x1="-3.37" y1="-3.55" x2="-3.23" y2="-3.55" class="dim"/>
+  <line x1="-4.8" y1="0" x2="-4.8" y2="-6.15" class="dim"/><line x1="-4.87" y1="0" x2="-4.73" y2="0" class="dim"/><line x1="-4.87" y1="-6.15" x2="-4.73" y2="-6.15" class="dim"/>
+  <line x1="6.4" y1="0" x2="6.4" y2="1.8" class="dim"/><line x1="6.33" y1="0" x2="6.47" y2="0" class="dim"/><line x1="6.33" y1="1.8" x2="6.47" y2="1.8" class="dim"/>
+  <text x="0" y="-6.55" text-anchor="middle" class="ttl">Разрез А-А. Поперечный (север ↔ юг)</text>
+  <text x="0" y="0.85" text-anchor="middle" class="t">5 930 (пролёт)</text>
+  <text x="-3.7" y="-2.1" text-anchor="middle" class="t" transform="rotate(-90 -3.7 -2.1)">2 900</text>
+  <text x="-5.15" y="-3" text-anchor="middle" class="t" transform="rotate(-90 -5.15 -3)">6 150</text>
+  <text x="6.75" y="0.95" text-anchor="middle" class="t" transform="rotate(-90 6.75 0.95)">1 800</text>
+  <g stroke="#555" stroke-width=".01" fill="none">
+    <line x1="-2.8649999999999998" y1="-2.6" x2="-4.7" y2="-2.1"/>
+    <line x1="-2.895" y1="-1.2" x2="-4.7" y2="-.6"/>
+  </g>
+  <text x="-4.95" y="-2.05" class="ts" font-size=".1">стена 300</text>
+  <text x="-4.95" y="-.5" class="ts" font-size=".1">пол 250</text>
+</svg>

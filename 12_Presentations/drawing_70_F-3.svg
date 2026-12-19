@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -7 12.5 8" width="900"
+     font-family="Arial, sans-serif">
+  <style>
+    .wall{fill:#e8dcc8;stroke:#1a1a1a;stroke-width:.025}
+    .roof{fill:#5a4a44;stroke:#1a1a1a;stroke-width:.025}
+    .rooffill,.rfill{fill:#5a4a44;stroke:#1a1a1a;stroke-width:.025}
+    .roofline{stroke:#5a4a44;stroke-width:.1;fill:none}
+    .ridge{fill:#3f3330;stroke:#1a1a1a;stroke-width:.02}
+    .win{fill:#bcd8e8;stroke:#1a1a1a;stroke-width:.025}
+    .door{fill:#4a3a2a;stroke:#1a1a1a;stroke-width:.025}
+    .deck{fill:#b99a6b;stroke:#1a1a1a;stroke-width:.025}
+    .step{fill:#c9a877;stroke:#1a1a1a;stroke-width:.025}
+    .rail{stroke:#6b4f33;stroke-width:.04;fill:none}
+    .bal{stroke:#6b4f33;stroke-width:.02;fill:none}
+    .post{stroke:#6b4f33;stroke-width:.06;fill:none}
+    .base{fill:#9a9a94;stroke:#1a1a1a;stroke-width:.025}
+    .floor{fill:#d8c7a8;stroke:#1a1a1a;stroke-width:.025}
+    .ground{fill:#ebe3d3}
+    .ol{stroke:#1a1a1a;stroke-width:.025;fill:none}
+    .dim{stroke:#888;stroke-width:.012;fill:none}
+    .t{font-size:.16px;fill:#333}
+    .ts{font-size:.12px;fill:#555}
+    .ttl{font-size:.24px;font-weight:700;fill:#111}
+  </style>
+
+  <!-- Фасад 3-3. Западный — сгенерирован из project-data_uyutnyi.js -->
+  <rect x="-5" y="0" width="12.5" height="1.3" class="ground"/>
+  <line x1="-5" y1="0" x2="7.5" y2="0" class="ol"/>
+  <g stroke="#888" stroke-width=".015" stroke-dasharray=".1 .06" fill="none">
+    <line x1="-4" y1="0" x2="-4" y2="1.8"/>
+    <line x1="-2" y1="0" x2="-2" y2="1.8"/>
+    <line x1="-1" y1="0" x2="-1" y2="1.8"/>
+    <line x1="0" y1="0" x2="0" y2="1.8"/>
+    <line x1="2" y1="0" x2="2" y2="1.8"/>
+    <line x1="4" y1="0" x2="4" y2="1.8"/>
+  </g>
+  <rect x="-4.15" y="-0.4" width="8.3" height="0.4" class="base"/>
+  <rect x="-4" y="-0.65" width="8" height="0.25" class="floor"/>
+  <rect x="-4" y="-3.45" width="8" height="2.8" class="wall"/>
+  <polygon points="-4,-3.45 4,-3.45 0,-6.05" class="wall"/>
+  <line x1="-4.4" y1="-3.19" x2="0" y2="-6.05" class="roofline"/>
+  <line x1="0" y1="-6.05" x2="4.4" y2="-3.19" class="roofline"/>
+  <line x1="-4" y1="-3.45" x2="4" y2="-3.45" class="ol"/>
+  <rect x="-0.2" y="-6.25" width="0.4" height="0.2" class="ridge"/>
+  <rect x="0.1" y="-3.15" width="0.8" height="0.9" class="win"/>
+  <line x1="0.5" y1="-3.15" x2="0.5" y2="-2.25" class="ol"/>
+  <rect x="2.9" y="-3.05" width="0.7" height="0.6" class="win"/>
+  <line x1="3.25" y1="-3.05" x2="3.25" y2="-2.45" class="ol"/>
+  <rect x="4" y="-0.6" width="2" height="0.2" class="deck"/>
+  <line x1="6" y1="-0.4" x2="6" y2="-3.056" class="post"/>
+  <line x1="6" y1="-0.4" x2="6" y2="0" class="post" stroke-dasharray=".08 .06"/>
+  <polygon points="4,-3.45 6.325,-3.099 6.325,-2.959 4,-3.31" class="rooffill"/>
+  <line x1="-4" y1="0.45" x2="4" y2="0.45" class="dim"/><line x1="-4" y1="0.38" x2="-4" y2="0.52" class="dim"/><line x1="4" y1="0.38" x2="4" y2="0.52" class="dim"/>
+  <line x1="-4.6" y1="0" x2="-4.6" y2="-3.45" class="dim"/><line x1="-4.67" y1="0" x2="-4.53" y2="0" class="dim"/><line x1="-4.67" y1="-3.45" x2="-4.53" y2="-3.45" class="dim"/>
+  <line x1="-4.8" y1="0" x2="-4.8" y2="-6.05" class="dim"/><line x1="-4.87" y1="0" x2="-4.73" y2="0" class="dim"/><line x1="-4.87" y1="-6.05" x2="-4.73" y2="-6.05" class="dim"/>
+  <line x1="4" y1="0.7" x2="6.325" y2="0.7" class="dim"/><line x1="4" y1="0.63" x2="4" y2="0.77" class="dim"/><line x1="6.325" y1="0.63" x2="6.325" y2="0.77" class="dim"/>
+  <text x="0" y="-6.5" text-anchor="middle" class="ttl">Фасад 3-3. Западный</text>
+  <text x="0.5" y="-2" text-anchor="middle" class="ts">окно 800</text>
+  <text x="3.25" y="-2.2" text-anchor="middle" class="ts">окно 700</text>
+  <text x="0" y="-4.2" text-anchor="middle" class="ts">фронтон</text>
+  <text x="5" y="-0.85" text-anchor="middle" class="ts">настил</text>
+  <text x="5.15" y="-2.7" text-anchor="middle" class="ts">навес 8,6°</text>
+  <text x="0" y="0.65" text-anchor="middle" class="t">8 000</text>
+  <text x="-4.6" y="-1.7" text-anchor="middle" class="t" transform="rotate(-90 -4.6 -1.7)">3 450</text>
+  <text x="-4.8" y="-4.7" text-anchor="middle" class="t" transform="rotate(-90 -4.8 -4.7)">6 050</text>
+  <text x="5.162" y="0.95" text-anchor="middle" class="t">2 325</text>
+</svg>

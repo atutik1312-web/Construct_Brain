@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6.3 -7 12.3 8" width="900"
+     font-family="Arial, sans-serif">
+  <style>
+    .wall{fill:#e8dcc8;stroke:#1a1a1a;stroke-width:.025}
+    .roof{fill:#5a4a44;stroke:#1a1a1a;stroke-width:.025}
+    .ridge{fill:#3f3330;stroke:#1a1a1a;stroke-width:.02}
+    .win{fill:#bcd8e8;stroke:#1a1a1a;stroke-width:.025}
+    .base{fill:#9a9a94;stroke:#1a1a1a;stroke-width:.025}
+    .floor{fill:#d8c7a8;stroke:#1a1a1a;stroke-width:.025}
+    .ground{fill:#ebe3d3}
+    .ol{stroke:#1a1a1a;stroke-width:.025;fill:none}
+    .dim{stroke:#888;stroke-width:.012;fill:none}
+    .t{font-size:.16px;fill:#333}
+    .ts{font-size:.12px;fill:#555}
+    .ttl{font-size:.24px;font-weight:700;fill:#111}
+  </style>
+
+  <rect x="-6" y="0" width="12" height="1.3" class="ground"/>
+  <line x1="-6" y1="0" x2="6" y2="0" class="ol"/>
+
+  <rect x="-5.15" y="-0.4" width="10.3" height="0.4" class="base"/>
+  <rect x="-5" y="-0.65" width="10" height="0.25" class="floor"/>
+  <rect x="-5" y="-3.45" width="10" height="2.8" class="wall"/>
+
+  <rect x="-5.6" y="-6.05" width="11.2" height="2.6" class="roof"/>
+  <rect x="-5.6" y="-6.2" width="11.2" height="0.15" class="ridge"/>
+  <line x1="-5.6" y1="-3.45" x2="5.6" y2="-3.45" class="ol"/>
+
+  <!-- окна (зеркально относительно южного фасада: вид «снаружи») -->
+  <rect x="2.3" y="-3.05" width="1.4" height="1.4" class="win"/>
+  <rect x="-2.1" y="-3.05" width="1.4" height="1.4" class="win"/>
+  <rect x="-4.6" y="-2.75" width="0.8" height="0.7" class="win"/>
+  <line x1="3.0" y1="-3.05" x2="3.0" y2="-1.65" class="ol"/>
+  <line x1="-1.4" y1="-3.05" x2="-1.4" y2="-1.65" class="ol"/>
+  <line x1="-4.2" y1="-2.75" x2="-4.2" y2="-2.05" class="ol"/>
+
+  <g class="dim">
+    <line x1="-5.6" y1="0.45" x2="5.6" y2="0.45"/>
+    <line x1="-5.6" y1="0.38" x2="-5.6" y2="0.52"/>
+    <line x1="5.6" y1="0.38" x2="5.6" y2="0.52"/>
+    <line x1="-5" y1="0.85" x2="5" y2="0.85"/>
+    <line x1="-5" y1="0.78" x2="-5" y2="0.92"/>
+    <line x1="5" y1="0.78" x2="5" y2="0.92"/>
+    <line x1="-5.8" y1="0" x2="-5.8" y2="-3.45"/>
+    <line x1="-5.87" y1="0" x2="-5.73" y2="0"/>
+    <line x1="-5.87" y1="-3.45" x2="-5.73" y2="-3.45"/>
+    <line x1="-6.0" y1="0" x2="-6.0" y2="-6.05"/>
+    <line x1="-6.07" y1="0" x2="-5.93" y2="0"/>
+    <line x1="-6.07" y1="-6.05" x2="-5.93" y2="-6.05"/>
+  </g>
+
+  <text x="0" y="0.65" text-anchor="middle" class="t">11 200</text>
+  <text x="0" y="1.05" text-anchor="middle" class="t">10 000</text>
+  <text x="-5.9" y="-1.7" text-anchor="middle" class="t" transform="rotate(-90 -5.9 -1.7)">3 450</text>
+  <text x="-6.1" y="-3" text-anchor="middle" class="t" transform="rotate(-90 -6.1 -3)">6 050</text>
+
+  <text x="0" y="-6.5" text-anchor="middle" class="ttl">Фасад 2-2. Северный (дворовый)</text>
+  <text x="3.0" y="-1.4" text-anchor="middle" class="ts">окно 1400</text>
+  <text x="-1.4" y="-1.4" text-anchor="middle" class="ts">окно 1400</text>
+  <text x="-4.2" y="-1.3" text-anchor="middle" class="ts">окно 800</text>
+</svg>

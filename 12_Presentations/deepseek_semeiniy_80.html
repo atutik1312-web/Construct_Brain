@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Презентация проекта «Семейный» 80 м² — каркасный дом</title>
+<style>
+  :root{
+    --accent:#2f6f4e; --accent-dark:#255a40; --warm:#b06a34;
+    --bg:#f7f5f1; --card:#ffffff; --ink:#22252a; --muted:#6b7280;
+    --line:#e6e2da; --radius:14px;
+    font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);line-height:1.55}
+  img{max-width:100%}
+  a{color:var(--accent)}
+
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;
+    align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700}
+  .logo-mark{width:34px;height:34px;border-radius:9px;background:var(--accent);
+    color:#fff;display:grid;place-items:center;font-size:16px}
+  .logo small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+  .topbar .proj{flex:1;min-width:220px}
+  .topbar .proj b{font-size:15px}
+  .topbar .proj span{display:block;font-size:12px;color:var(--muted)}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
+    padding:9px 18px;border-radius:999px;font-weight:600;font-size:14px;
+    border:none;cursor:pointer;transition:.2s}
+  .btn:hover{background:var(--accent-dark)}
+  .btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+
+  main{max-width:1120px;margin:0 auto;padding:0 20px}
+  section{margin:44px 0}
+  h2{font-size:26px;margin-bottom:6px}
+  h2 .num{color:var(--warm);font-size:16px;display:block;font-weight:600;letter-spacing:.08em}
+  .sub{color:var(--muted);margin-bottom:20px;max-width:760px}
+
+  .viewer{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+  .viewer-tabs{display:flex;gap:6px;padding:12px 14px 0;flex-wrap:wrap;align-items:center}
+  .tab{padding:8px 18px;border-radius:999px 999px 0 0;border:1px solid var(--line);
+    border-bottom:none;background:#efece6;color:var(--muted);font-weight:600;
+    font-size:14px;cursor:pointer}
+  .tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .viewer-tools{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;padding-right:4px}
+  .tool{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);
+    background:#f2f0ea;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .tool select{border:none;background:transparent;font-size:12px;font-weight:600;
+    color:var(--ink);cursor:pointer;outline:none}
+  .swatch{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.2)}
+  .stage{position:relative;height:520px;background:linear-gradient(#eaf1ee,#dfe7e2)}
+  .stage canvas{display:block}
+  .hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);
+    background:rgba(34,37,42,.72);color:#fff;font-size:12px;padding:6px 14px;
+    border-radius:999px;pointer-events:none;transition:opacity .5s}
+  .legend{display:none;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#fbfaf7;
+    border-top:1px solid var(--line)}
+  .legend.show{display:flex}
+  .legend span{font-size:12px;background:#fff;border:1px solid var(--line);
+    border-radius:8px;padding:4px 10px;display:flex;align-items:center;gap:6px}
+  .dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .floor-switch{display:none;gap:6px}
+  .floor-switch.show{display:flex}
+  .floor-btn{font-size:12px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);
+    background:#fff;cursor:pointer;font-weight:600;color:var(--muted)}
+  .floor-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .metric{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 16px}
+  .metric b{display:block;font-size:22px;color:var(--accent)}
+  .metric span{font-size:12px;color:var(--muted)}
+
+  .grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+  @media(max-width:860px){.grid2{grid-template-columns:1fr}.stage{height:380px}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  tr:last-child td{border-bottom:none}
+  td.num,th.num{text-align:right}
+
+  .timeline{list-style:none;counter-reset:step}
+  .timeline li{counter-increment:step;position:relative;padding:0 0 16px 34px;font-size:14px}
+  .timeline li::before{content:counter(step);position:absolute;left:0;top:0;
+    width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;
+    font-size:12px;font-weight:700;display:grid;place-items:center}
+  .timeline li::after{content:"";position:absolute;left:10px;top:24px;bottom:0;
+    width:2px;background:var(--line)}
+  .timeline li:last-child::after{display:none}
+  .timeline b{display:block}
+
+  .disclaimer{font-size:12px;color:var(--muted);background:#fbf6ef;
+    border:1px solid #ead9c4;border-radius:10px;padding:10px 14px;margin-top:12px}
+
+  .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .why .card b{display:block;color:var(--accent);margin-bottom:6px}
+
+  .warn-badge{display:none;font-size:12px;color:#8a3b12;background:#fdece2;
+    border:1px solid #f0c7a8;border-radius:8px;padding:6px 12px;margin:10px 14px 0}
+  .warn-badge.show{display:inline-block}
+
+  footer{background:#1d2b24;color:#d8e2dc;margin-top:56px;padding:34px 20px}
+  footer .in{max-width:1120px;margin:0 auto;display:flex;gap:24px;
+    flex-wrap:wrap;align-items:center;justify-content:space-between}
+  footer .cta b{display:block;font-size:18px;color:#fff;margin-bottom:6px}
+  footer .fine{font-size:12px;color:#93a79c;width:100%;border-top:1px solid #33443b;
+    padding-top:14px;margin-top:6px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="logo">
+      <div class="logo-mark">⌂</div>
+      <div>Каркасные дома<small>Подмосковье · под ключ</small></div>
+    </div>
+    <div class="proj">
+      <b>Проект «Семейный» — 80 м², 1 этаж</b>
+      <span>Презентация по КП № 2026-080 · ориентиры цен от ноября 2026</span>
+    </div>
+    <a class="btn" href="#contact">Получить полное КП</a>
+  </div>
+</header>
+
+<main>
+
+<section id="model">
+  <h2><span class="num">01 · МОДЕЛЬ ДОМА</span>Посмотрите дом со всех сторон</h2>
+  <p class="sub">Вращайте модель мышью, приближайте колесом. Переключайтесь между полным видом дома
+  и видом планировки — без крыши и перекрытий.</p>
+
+  <div class="viewer">
+    <div class="viewer-tabs">
+      <button class="tab active" data-view="house">Дом</button>
+      <button class="tab" data-view="plan">Планировка</button>
+
+      <div class="floor-switch" id="floorSwitch"></div>
+
+      <div class="viewer-tools">
+        <label class="tool">Фасад <span class="swatch" id="wallSwatch"></span>
+          <select id="wallColor">
+            <option value="#e8dcc8">Светлое дерево</option>
+            <option value="#c9a877">Тёмное дерево</option>
+            <option value="#9aa7ad">Серый планкен</option>
+            <option value="#f0efe9">Белый сайдинг</option>
+          </select>
+        </label>
+        <label class="tool">Кровля <span class="swatch" id="roofSwatch"></span>
+          <select id="roofColor">
+            <option value="#5a4a44">Гибкая черепица</option>
+            <option value="#8c2f2f">Металлочерепица, красная</option>
+            <option value="#37474f">Металлочерепица, графит</option>
+            <option value="#6b7a70">Фальц, зелёный</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="warn-badge" id="warnBadge"></div>
+    <div class="stage" id="stage">
+      <div class="hint" id="hint">Поверните модель: перетащите мышью</div>
+    </div>
+
+    <div class="legend" id="legend"></div>
+  </div>
+</section>
+
+<section id="facts">
+  <h2><span class="num">02 · КЛЮЧЕВЫЕ ФАКТЫ</span>Проект в цифрах</h2>
+  <div class="metrics">
+    <div class="metric"><b>80 м²</b><span>общая площадь</span></div>
+    <div class="metric"><b>1 этаж</b><span>высота потолка 2,7–2,8 м</span></div>
+    <div class="metric"><b>2 спальни</b><span>родительская + детская</span></div>
+    <div class="metric"><b>200/200/250</b><span>утепление стена/пол/чердак, мм</span></div>
+    <div class="metric"><b>6–9 мес.</b><span>срок стройки «под ключ»</span></div>
+    <div class="metric"><b>4,0–5,2 млн ₽</b><span>под ключ (ориентир, ноябрь 2026)</span></div>
+  </div>
+</section>
+
+<section id="about">
+  <h2><span class="num">03 · О ПРОЕКТЕ</span>«Семейный» — дом для постоянного проживания</h2>
+  <div class="grid2">
+    <div class="card">
+      <p>Одноэтажный каркасный дом без лестницы — безопасно для детей и удобно для пожилых.
+      Сердце дома — кухня-гостиная 28 м² с выходом на южную террасу: готовим, обедаем и
+      отдыхаем в одном светлом пространстве. Спальни вынесены в «тихую» зону, родительская —
+      с собственным гардеробом.</p>
+      <p style="margin-top:10px">Тамбур отсекает холод, котельная и кладовая разгружают дом
+      от хозяйственного «хлама». Тёплый контур (утепление 200 мм, паро- и ветроизоляция,
+      герметичные узлы) рассчитан на постоянное проживание в Подмосковье — зимой тепло,
+      летом прохладно, а счёта за отопление остаются небольшими.</p>
+      <div class="disclaimer">Площади помещений — точные, из рабочей документации. Итоговая
+      стоимость — по смете после выбора комплектации и геологии участка.</div>
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr><th>Помещение</th><th class="num">Площадь</th></tr></thead>
+        <tbody>
+          <tr><td>Кухня-гостиная</td><td class="num">28 м²</td></tr>
+          <tr><td>Спальня (родительская)</td><td class="num">15 м²</td></tr>
+          <tr><td>Гардероб</td><td class="num">4 м²</td></tr>
+          <tr><td>Детская</td><td class="num">12 м²</td></tr>
+          <tr><td>Санузел</td><td class="num">5 м²</td></tr>
+          <tr><td>Тамбур</td><td class="num">4 м²</td></tr>
+          <tr><td>Прихожая</td><td class="num">4 м²</td></tr>
+          <tr><td>Котельная</td><td class="num">4 м²</td></tr>
+          <tr><td>Кладовая/хозблок</td><td class="num">4 м²</td></tr>
+          <tr><td><b>Терраса (снаружи)</b></td><td class="num"><b>12 м²</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="kp">
+  <h2><span class="num">04 · ВЫЖИМКА ИЗ КП</span>Два варианта стройки</h2>
+  <p class="sub">Вы можете выбрать готовый типовой проект или построить дом по индивидуальному плану.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <table>
+        <thead><tr><th></th><th>Вариант 1: индивидуальный</th><th>Вариант 2: типовой «Семейный»</th></tr></thead>
+        <tbody>
+          <tr><td>Срок проекта</td><td>3–6 недель</td><td>1–3 недели (адаптация)</td></tr>
+          <tr><td>Бюджет</td><td>по индивидуальной смете</td><td>4,0–5,2 млн ₽ (ориентир)</td></tr>
+          <tr><td>Гибкость</td><td>всё под вас</td><td>правки планировки возможны</td></tr>
+          <tr><td>Предсказуемость</td><td>смета после проекта</td><td>быстрее попадание в бюджет</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <b style="color:var(--accent)">Этапы работ</b>
+      <ol class="timeline" style="margin-top:12px">
+        <li><b>Проект и эскиз</b>3D-визуализация, адаптация под участок</li>
+        <li><b>Фундамент</b>сваи + ростверк (после геологии)</li>
+        <li><b>Каркас и кровля</b>коробка с кровлей — 6–10 недель</li>
+        <li><b>Изоляция и закрытие</b>утепление, мембраны, окна, двери</li>
+        <li><b>Инженерия</b>электрика, вода, отопление</li>
+        <li><b>Отделка и сдача</b>фасад, чистовая, пусконаладка</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <b style="color:var(--accent)">Свод сметы (ориентир, ноябрь 2026)</b>
+    <table style="margin-top:10px">
+      <thead><tr><th>Раздел</th><th class="num">Работы</th><th class="num">Материалы</th></tr></thead>
+      <tbody>
+        <tr><td>Фундамент</td><td class="num">180–260 тыс ₽</td><td class="num">150–240 тыс ₽</td></tr>
+        <tr><td>Каркас и полы</td><td class="num">300–420 тыс ₽</td><td class="num">550–750 тыс ₽</td></tr>
+        <tr><td>Кровля с водостоком</td><td class="num">160–240 тыс ₽</td><td class="num">320–480 тыс ₽</td></tr>
+        <tr><td>Изоляция и закрытие коробки</td><td class="num">170–250 тыс ₽</td><td class="num">330–500 тыс ₽</td></tr>
+        <tr><td>Фасад</td><td class="num">140–220 тыс ₽</td><td class="num">180–300 тыс ₽</td></tr>
+        <tr><td>Инженерные системы</td><td class="num">400–600 тыс ₽</td><td class="num">350–550 тыс ₽</td></tr>
+        <tr><td>Внутренняя отделка</td><td class="num">650–950 тыс ₽</td><td class="num">550–850 тыс ₽</td></tr>
+        <tr><td><b>Итого «под ключ»</b></td><td class="num"><b>≈ 2,0–2,9 млн ₽</b></td><td class="num"><b>≈ 2,0–2,6 млн ₽</b></td></tr>
+      </tbody>
+    </table>
+    <div class="disclaimer">Цены ориентировочные, актуальность — ноябрь 2026, не являются
+    публичной офертой. Итог формируется сметой после выбора комплектации и геологии участка.</div>
+  </div>
+</section>
+
+<section id="why">
+  <h2><span class="num">05 · ПОЧЕМУ МЫ</span>На чём держится качество</h2>
+  <div class="why">
+    <div class="card"><b>Нормативный каркас</b>Проектируем по СП 31-105, сухая строганная
+    древесина, обшивка по норме, узлы с перфорированным крепежом.</div>
+    <div class="card"><b>Тёплый и герметичный контур</b>Утепление 200/200/250 мм, трёхслойные
+    монтажные швы, паро- и ветроизоляция с проклейкой узлов.</div>
+    <div class="card"><b>Контроль качества</b>Приёмка на контрольных точках, фотофиксация узлов,
+    тепловизионный контроль зимой по запросу.</div>
+    <div class="card"><b>Прозрачная смета</b>Работы и материалы отдельными строками, график
+    этапов с контрольными точками, без «скрытых» позиций.</div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="in">
+    <div class="cta">
+      <b>Следующий шаг</b>
+      <span style="font-size:14px">Пришлите данные участка — пришлём посадку дома и точный расчёт за 3 дня.</span>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn" href="tel:+70000000000">Позвонить</a>
+      <a class="btn ghost" href="mailto:info@example.com">Написать</a>
+    </div>
+    <div class="fine">Презентация носит информационный характер и не является публичной офертой.
+    Цены — ориентировочные (ноябрь 2026) и уточняются при расчёте полного коммерческого предложения.</div>
+  </div>
+</footer>
+
+<script type="application/json" id="project-data">
+{
+  "name": "Семейный",
+  "mode": "drawing",
+  "area": 80,
+  "floors": 1,
+  "floorHeights": [2.8],
+  "wallColor": "#e8dcc8",
+  "roofColor": "#5a4a44",
+  "outer": { "w": 10.0, "d": 8.0 },
+  "wallH": 2.8,
+  "roofH": 2.6,
+  "foundationH": 0.4,
+
+  "foundation": {
+    "type": "pile-grillage",
+    "pileDiameter": 0.25,
+    "pileDepth": 1.8,
+    "grillageHeight": 0.4,
+    "grillageWidth": 0.3,
+    "pileSpacing": 2.0,
+    "showPilesInHouseView": false,
+    "showPilesInPlanView": true
+  },
+
+  "rooms": [
+    { "floor": 0, "x": -3.0, "z":  1.3, "w": 4.0, "d": 5.4, "name": "Кухня-гостиная", "area": 28, "color": "#ffe9c9" },
+    { "floor": 0, "x": -3.0, "z": -2.3, "w": 3.0, "d": 3.0, "name": "Спальня", "area": 15, "color": "#d9ecff" },
+    { "floor": 0, "x": -0.8, "z": -2.3, "w": 1.4, "d": 2.2, "name": "Гардероб", "area": 4, "color": "#efe0ff" },
+    { "floor": 0, "x":  1.4, "z": -2.3, "w": 3.0, "d": 3.0, "name": "Детская", "area": 12, "color": "#d9f5e3" },
+    { "floor": 0, "x":  4.0, "z": -2.3, "w": 2.0, "d": 2.4, "name": "Санузел", "area": 5, "color": "#dff5ff" },
+    { "floor": 0, "x":  4.0, "z":  0.4, "w": 2.0, "d": 1.9, "name": "Котельная", "area": 4, "color": "#ffe0e0" },
+    { "floor": 0, "x":  4.0, "z":  2.6, "w": 2.0, "d": 1.9, "name": "Кладовая/хозблок", "area": 4, "color": "#efe7d6" },
+    { "floor": 0, "x": -4.0, "z":  3.2, "w": 2.2, "d": 1.8, "name": "Тамбур", "area": 4, "color": "#e8e8e8" },
+    { "floor": 0, "x": -4.0, "z":  1.0, "w": 2.2, "d": 2.2, "name": "Прихожая", "area": 4, "color": "#f2f2f2" }
+  ],
+
+  "partitions": [
+    { "x1": -1.68, "z1": -4.0, "x2": -1.68, "z2": -1.0, "thickness": 0.18,
+      "doors": [ { "offset": 1.6, "w": 0.9, "h": 2.0 }, { "offset": 2.9, "w": 0.8, "h": 2.0 } ] },
+    { "x1": -5.0, "z1": -1.32, "x2": -1.68, "z2": -1.32, "thickness": 0.18,
+      "doors": [ { "offset": 2.6, "w": 0.8, "h": 2.0 } ] },
+    { "x1": -1.68, "z1": -1.0, "x2": 5.0, "z2": -1.0, "thickness": 0.18,
+      "doors": [ { "offset": 1.2, "w": 0.9, "h": 2.0 }, { "offset": 3.2, "w": 0.9, "h": 2.0 }, { "offset": 6.1, "w": 0.8, "h": 2.0 } ] },
+    { "x1": -1.0, "z1": -1.0, "x2": -1.0, "z2": -4.0, "thickness": 0.18,
+      "doors": [] },
+    { "x1":  0.6, "z1": -1.0, "x2":  0.6, "z2": -4.0, "thickness": 0.18,
+      "doors": [] },
+    { "x1":  3.9, "z1": -1.0, "x2":  3.9, "z2": -4.0, "thickness": 0.18,
+      "doors": [] },
+    { "x1":  3.9, "z1": -1.8, "x2":  5.0, "z2": -1.8, "thickness": 0.18,
+      "doors": [ { "offset": 0.5, "w": 0.7, "h": 2.0 } ] }
+  ],
+
+  "entrance": {
+    "wall": "south",
+    "offset": -0.6,
+    "w": 0.95,
+    "h": 2.1,
+    "type": "entry"
+  },
+
+  "windows": {
+    "south": [ { "x": -3.0, "w": 1.8, "y": 1.0, "h": 1.4 },
+               { "x":  1.2, "w": 1.6, "y": 1.0, "h": 1.4 },
+               { "x":  3.4, "w": 1.2, "y": 1.0, "h": 1.4 } ],
+    "north": [ { "x": -3.0, "w": 1.4, "y": 1.0, "h": 1.4 },
+               { "x":  1.4, "w": 1.4, "y": 1.0, "h": 1.4 },
+               { "x":  4.2, "w": 0.8, "y": 1.4, "h": 0.7 } ],
+    "west":  [ { "x": -1.0, "w": 1.4, "y": 1.0, "h": 1.4 } ],
+    "east":  [ { "x":  0.0, "w": 1.2, "y": 1.0, "h": 1.4 } ]
+  },
+
+  "terrace": {
+    "present": true,
+    "x": -1.0, "z": 4.0,
+    "w": 6.5, "d": 2.0,
+    "canopy": { "type": "shed", "attachTo": "south", "covered": true,
+                "inheritRoofSlope": false, "angle": 0.15 },
+    "railing": { "sides": ["east", "west", "south"] }
+  },
+
+  "stairs": null,
+  "palettes": { "wall": [], "roof": [] }
+}
+</script>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const DATA = JSON.parse(document.getElementById('project-data').textContent);
+
+/* ============================================================
+   ВАЛИДАЦИЯ JSON — предупреждения, не блокирует показ
+   ============================================================ */
+function validateProject(d) {
+  const warns = [];
+  const { w: W, d: D } = d.outer;
+  const tol = 0.05;
+
+  if (!(W > 0 && D > 0)) warns.push('outer.w/outer.d должны быть > 0');
+  if (!(d.wallH > 0)) warns.push('wallH должен быть > 0');
+  if (!Array.isArray(d.rooms) || !d.rooms.length) warns.push('rooms пуст');
+
+  // комнаты в периметре
+  for (const r of d.rooms || []) {
+    if (r.x - r.w/2 < -W/2 - tol || r.x + r.w/2 > W/2 + tol ||
+        r.z - r.d/2 < -D/2 - tol || r.z + r.d/2 > D/2 + tol)
+      warns.push(`Комната «${r.name}» выходит за периметр`);
+  }
+
+  // пересечения комнат (AABB)
+  const rs = d.rooms || [];
+  for (let i = 0; i < rs.length; i++) {
+    for (let j = i + 1; j < rs.length; j++) {
+      const a = rs[i], b = rs[j];
+      if (Math.abs(a.x - b.x) < (a.w + b.w)/2 - tol &&
+          Math.abs(a.z - b.z) < (a.d + b.d)/2 - tol)
+        warns.push(`Комнаты «${a.name}» и «${b.name}» пересекаются`);
+    }
+  }
+
+  // сумма площадей ~ area (±10%)
+  const sum = rs.reduce((s, r) => s + (+r.area || 0), 0);
+  if (d.area > 0 && Math.abs(sum - d.area) / d.area > 0.10)
+    warns.push(`Сумма площадей ${sum} м² расходится с area=${d.area} м² > 10%`);
+
+  // проёмы в пределах стены
+  for (const [side, arr] of Object.entries(d.windows || {})) {
+    const len = (side === 'south' || side === 'north') ? W : D;
+    for (const op of arr) {
+      if (op.x - op.w/2 < -len/2 - tol || op.x + op.w/2 > len/2 + tol)
+        warns.push(`Окно на ${side} выходит за стену`);
+      if (op.y < 0 || op.y + op.h > d.wallH + tol)
+        warns.push(`Окно на ${side} выходит за высоту стены`);
+    }
+  }
+
+  // двери в перегородках
+  for (const p of d.partitions || []) {
+    const len = Math.hypot(p.x2 - p.x1, p.z2 - p.z1);
+    for (const dr of p.doors || []) {
+      if (dr.offset < 0 || dr.offset + dr.w > len + tol)
+        warns.push(`Дверь в перегородке (${p.x1},${p.z1})→(${p.x2},${p.z2}) выходит за длину`);
+    }
+  }
+
+  if (d.floors > 1 && !d.stairs) warns.push('floors > 1, но stairs не задан');
+
+  return warns;
+}
+
+const warns = validateProject(DATA);
+const warnBadge = document.getElementById('warnBadge');
+if (warns.length) {
+  warnBadge.textContent = '⚠ Данные не прошли валидацию: ' + warns.length +
+    ' предупрежд. (детали в консоли)';
+  warnBadge.classList.add('show');
+  console.warn('Валидация проекта:', warns);
+}
+
+/* ============================================================
+   СЦЕНА
+   ============================================================ */
+const stage = document.getElementById('stage');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xdfe7e2);
+scene.fog = new THREE.Fog(0xdfe7e2, 40, 90);
+
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI / 2.1;
+controls.minDistance = 6;
+controls.maxDistance = 60;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a9a8d, 0.75));
+const sun = new THREE.DirectionalLight(0xfff4e2, 1.15);
+sun.position.set(14, 20, 10);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -20; sun.shadow.camera.right = 20;
+sun.shadow.camera.top = 20; sun.shadow.camera.bottom = -20;
+scene.add(sun);
+
+const ground = new THREE.Mesh(
+  new THREE.CircleGeometry(45, 48),
+  new THREE.MeshStandardMaterial({ color: 0xcfd9c8, roughness: 1 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+const gHouse  = new THREE.Group();
+const gRoof   = new THREE.Group();
+const gUpper  = new THREE.Group();
+const gPlan   = new THREE.Group();
+const gPiles  = new THREE.Group();   // сваи — отдельно, чтобы скрывать в виде «Дом»
+scene.add(gHouse, gRoof, gUpper, gPlan, gPiles);
+
+const matWall  = new THREE.MeshStandardMaterial({ color: new THREE.Color(DATA.wallColor), roughness: .85 });
+const matRoof  = new THREE.MeshStandardMaterial({ color: new THREE.Color(DATA.roofColor), roughness: .7, metalness: .1 });
+const matFrame = new THREE.MeshStandardMaterial({ color: 0x6b4f33, roughness: .9 });
+const matDoor  = new THREE.MeshStandardMaterial({ color: 0x4a3a2a, roughness: .8 });
+const matWin   = new THREE.MeshStandardMaterial({ color: 0xbcd8e8, roughness: .15, metalness: .4 });
+const matBase  = new THREE.MeshStandardMaterial({ color: 0x9a9a94, roughness: .95 });
+const matFloor = new THREE.MeshStandardMaterial({ color: 0xd8c7a8, roughness: .9 });
+const matDeck  = new THREE.MeshStandardMaterial({ color: 0xb99a6b, roughness: .95 });
+const matPile  = new THREE.MeshStandardMaterial({ color: 0x8a8a80, roughness: 1 });
+const matPart  = new THREE.MeshStandardMaterial({ color: 0xf3efe6, roughness: .95 });
+const matStair = new THREE.MeshStandardMaterial({ color: 0xc9b18a, roughness: .9 });
+
+function box(w, h, d, mat, x, y, z, parent, opts = {}) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y, z);
+  m.castShadow = opts.cast !== false;
+  m.receiveShadow = true;
+  parent.add(m);
+  return m;
+}
+
+const { w: W, d: D } = DATA.outer;
+const fh = DATA.foundationH;
+const wh = DATA.wallH;
+const yFloor = fh + 0.25;
+
+/* ============================================================
+   ФУНДАМЕНТ: свайный + ростверк
+   ============================================================ */
+function buildFoundation() {
+  const f = DATA.foundation;
+  if (!f) {
+    // старый сплошной цоколь
+    box(W + .3, fh, D + .3, matBase, 0, fh / 2, 0, gHouse);
+    return;
+  }
+  if (f.type === 'pile-grillage') {
+    // ростверк по периметру
+    const gh = f.grillageHeight, gw = f.grillageWidth;
+    box(W + gw, gh, gw, matBase, 0, gh / 2,  D/2, gHouse);
+    box(W + gw, gh, gw, matBase, 0, gh / 2, -D/2, gHouse);
+    box(gw, gh, D, matBase, -W/2, gh / 2, 0, gHouse);
+    box(gw, gh, D, matBase,  W/2, gh / 2, 0, gHouse);
+
+    // сваи по сетке
+    const step = f.pileSpacing || 2.0;
+    const r = (f.pileDiameter || 0.25) / 2;
+    const pileGeo = new THREE.CylinderGeometry(r, r, f.pileDepth, 12);
+    const pileMat = matPile;
+    const pos = [];
+    for (let x = -W/2; x <= W/2 + 0.001; x += step) {
+      pos.push([x, -D/2], [x, D/2]);
+    }
+    for (let z = -D/2 + step; z < D/2 - 0.001; z += step) {
+      pos.push([-W/2, z], [W/2, z]);
+    }
+    // внутренние под несущие
+    pos.push([-1.68, 0], [0.6, 0], [3.9, 0]);
+    for (const [x, z] of pos) {
+      const m = new THREE.Mesh(pileGeo, pileMat);
+      m.position.set(x, -f.pileDepth/2 + fh*0.05, z);
+      m.castShadow = false;
+      m.receiveShadow = true;
+      gPiles.add(m);
+    }
+    // черновой пол
+    box(W, .25, D, matFloor, 0, yFloor - .125, 0, gHouse);
+  } else {
+    box(W + .3, fh, D + .3, matBase, 0, fh / 2, 0, gHouse);
+    box(W, .25, D, matFloor, 0, yFloor - .125, 0, gHouse);
+  }
+}
+buildFoundation();
+
+/* ============================================================
+   НАРУЖНЫЕ СТЕНЫ С ПРОЁМАМИ
+   ============================================================ */
+function wallWithOpenings(len, openings, alongX, cx, cz) {
+  const y0 = yFloor, H = wh;
+  const parts = [];
+  if (!openings || !openings.length) {
+    parts.push({ o: 0, w: len, y: y0 + H / 2, h: H });
+  } else {
+    openings.sort((a, b) => a.x - b.x);
+    let cursor = -len / 2;
+    for (const op of openings) {
+      const a = op.x - op.w / 2, b = op.x + op.w / 2;
+      if (a > cursor) parts.push({ o: (cursor + a) / 2, w: a - cursor, y: y0 + H / 2, h: H });
+      const topY = y0 + op.y + op.h;
+      if (y0 + H - topY > .05)
+        parts.push({ o: op.x, w: op.w, y: (topY + y0 + H) / 2, h: y0 + H - topY });
+      if (op.y > .05)
+        parts.push({ o: op.x, w: op.w, y: y0 + op.y / 2, h: op.y });
+      cursor = b;
+    }
+    if (cursor < len / 2) parts.push({ o: (cursor + len / 2) / 2, w: len / 2 - cursor, y: y0 + H / 2, h: H });
+  }
+  for (const p of parts) {
+    if (p.w <= .01 || p.h <= .01) continue;
+    box(alongX ? p.w : .3, p.h, alongX ? .3 : p.w, matWall,
+        alongX ? cx + p.o : cx, p.y, alongX ? cz : cz + p.o, gHouse);
+  }
+  for (const op of (openings || [])) {
+    if (op.h <= 1.8) {
+      const glass = box(alongX ? op.w - .1 : .12, op.h - .1, alongX ? .12 : op.w - .1, matWin,
+        alongX ? cx + op.x : cx, y0 + op.y + op.h / 2, alongX ? cz : cz + op.x, gHouse);
+      glass.castShadow = false;
+    } else {
+      box(alongX ? op.w - .1 : .14, op.h - .1, alongX ? .14 : op.w - .1, matFrame,
+        alongX ? cx + op.x : cx, y0 + op.y + op.h / 2, alongX ? cz : cz + op.x, gHouse);
+    }
+  }
+}
+
+const WINS = DATA.windows;
+// входная дверь на южной стене — добавляем как проём
+const southOpenings = [...(WINS.south || [])];
+if (DATA.entrance && DATA.entrance.wall === 'south') {
+  southOpenings.push({ x: DATA.entrance.offset, w: DATA.entrance.w, y: 0, h: DATA.entrance.h, _entry: true });
+}
+wallWithOpenings(W, southOpenings, true, 0, D / 2);
+wallWithOpenings(W, WINS.north, true, 0, -D / 2);
+wallWithOpenings(D, WINS.west, false, -W / 2, 0);
+wallWithOpenings(D, WINS.east, false, W / 2, 0);
+
+// полотно входной двери (поверх проёма)
+if (DATA.entrance && DATA.entrance.wall === 'south') {
+  const e = DATA.entrance;
+  box(e.w - .12, e.h - .12, .08, matDoor, e.offset, yFloor + e.h/2, D/2 - .02, gHouse);
+  // ручка
+  box(.06, .06, .12, matFrame, e.offset + e.w/2 - .18, yFloor + e.h*0.45, D/2 - .12, gHouse);
+}
+
+/* ============================================================
+   ПЕРЕГОРОДКИ (mode: drawing) + двери
+   ============================================================ */
+function buildPartition(p) {
+  const th = p.thickness || 0.18;
+  const H = wh - 0.35;
+  const dx = p.x2 - p.x1, dz = p.z2 - p.z1;
+  const len = Math.hypot(dx, dz);
+  const alongX = Math.abs(dx) > Math.abs(dz);
+
+  // сортируем двери по offset
+  const doors = (p.doors || []).slice().sort((a,b) => a.offset - b.offset);
+  let cursor = 0;
+  const segments = [];
+  for (const dr of doors) {
+    const a = Math.max(0, dr.offset), b = Math.min(len, dr.offset + dr.w);
+    if (a > cursor) segments.push([cursor, a]);
+    cursor = Math.max(cursor, b);
+  }
+  if (cursor < len) segments.push([cursor, len]);
+
+  for (const [s, e] of segments) {
+    const segLen = e - s;
+    if (segLen <= .01) continue;
+    const midOff = (s + e) / 2;
+    const cx = p.x1 + dx * (midOff / len);
+    const cz = p.z1 + dz * (midOff / len);
+    box(alongX ? segLen : th, H, alongX ? th : segLen, matPart,
+        cx, yFloor + H/2, cz, gPlan, { cast: false });
+  }
+
+  // дверные полотна
+  for (const dr of doors) {
+    const midOff = dr.offset + dr.w/2;
+    const cx = p.x1 + dx * (midOff / len);
+    const cz = p.z1 + dz * (midOff / len);
+    box(alongX ? dr.w - .06 : th + .02, dr.h - .06, alongX ? th + .02 : dr.w - .06,
+        matDoor, cx, yFloor + dr.h/2, cz, gPlan, { cast: false });
+  }
+}
+
+if (DATA.mode === 'drawing' && Array.isArray(DATA.partitions)) {
+  DATA.partitions.forEach(buildPartition);
+} else {
+  // режим schematic — строим по рамкам комнат, без дублей (уровень A)
+  const seen = new Set();
+  const key = (a,b) => `${a.toFixed(2)}_${b.toFixed(2)}`;
+  for (const r of DATA.rooms) {
+    const edges = [
+      ['h', r.z - r.d/2, r.x - r.w/2, r.x + r.w/2],
+      ['h', r.z + r.d/2, r.x - r.w/2, r.x + r.w/2],
+      ['v', r.x - r.w/2, r.z - r.d/2, r.z + r.d/2],
+      ['v', r.x + r.w/2, r.z - r.d/2, r.z + r.d/2],
+    ];
+    for (const [dir, fixed, a, b] of edges) {
+      const k = dir + '_' + fixed.toFixed(2) + '_' + Math.min(a,b).toFixed(2) + '_' + Math.max(a,b).toFixed(2);
+      if (seen.has(k)) continue;
+      seen.add(k);
+      if (dir === 'h') {
+        if (Math.abs(fixed - D/2) < .3 || Math.abs(fixed + D/2) < .3) continue;
+        box(b - a, wh - .35, .18, matPart, (a+b)/2, yFloor + (wh-.35)/2, fixed, gPlan, { cast: false });
+      } else {
+        if (Math.abs(fixed - W/2) < .3 || Math.abs(fixed + W/2) < .3) continue;
+        box(.18, wh - .35, b - a, matPart, fixed, yFloor + (wh-.35)/2, (a+b)/2, gPlan, { cast: false });
+      }
+    }
+  }
+}
+
+// лёгкая рамка потолка на планировке
+box(W, .1, .15, matFloor, 0, yFloor + wh - .2,  D / 2 - .1, gPlan, { cast: false });
+box(W, .1, .15, matFloor, 0, yFloor + wh - .2, -D / 2 + .1, gPlan, { cast: false });
+
+/* ============================================================
+   ТЕРРАСА С НАВЕСОМ (продолжение южного ската)
+   ============================================================ */
+function buildTerrace() {
+  const t = DATA.terrace;
+  if (!t || t.present === false) return;
+
+  // настил
+  box(t.w, .2, t.d, matDeck, t.x, fh + .1, t.z + t.d/2 + .05, gHouse);
+
+  // перила по сторонам (кроме стены дома)
+  // перила по сторонам (кроме стены дома) — с проёмом под выход на улицу
+const sides = (t.railing && t.railing.sides) || ['east', 'west', 'south'];
+const railH = 1.0, railT = 0.08;
+const railZ = t.z + t.d + .05;
+
+// параметры выхода (можно переопределить в JSON → terrace.exit)
+const exitCfg   = t.exit || {};
+const exitX     = exitCfg.x     ?? (DATA.entrance?.wall === 'south' ? DATA.entrance.offset : t.x);
+const exitW     = exitCfg.w     ?? (DATA.entrance?.w ?? 0.95);
+const deckTop   = fh + 0.2;                 // 0.6 м
+const riserH    = exitCfg.riser ?? 0.2;
+const treadD    = exitCfg.tread ?? 0.3;
+const nRisers   = Math.max(2, Math.round(deckTop / riserH));
+
+// южные перила — двумя сегментами, с проёмом
+if (sides.includes('south')) {
+  const xL = t.x - t.w/2, xR = t.x + t.w/2;
+  const gapL = exitX - exitW/2, gapR = exitX + exitW/2;
+  if (gapL > xL + .01)
+    box(gapL - xL, railT, railT, matFrame, (xL + gapL)/2, fh + railH, railZ, gHouse);
+  if (xR > gapR + .01)
+    box(xR - gapR, railT, railT, matFrame, (gapR + xR)/2, fh + railH, railZ, gHouse);
+  // стойки-ограничители по краям проёма
+  for (const px of [gapL, gapR])
+    box(.08, railH, .08, matFrame, px, fh + railH/2 + .1, railZ, gHouse);
+}
+if (sides.includes('west'))
+  box(railT, railH, t.d, matFrame, t.x - t.w/2, fh + railH/2 + .1, t.z + t.d/2, gHouse);
+if (sides.includes('east'))
+  box(railT, railH, t.d, matFrame, t.x + t.w/2, fh + railH/2 + .1, t.z + t.d/2, gHouse);
+
+// балясины — с шагом ~0.5 м, в проёме пропускаем
+const nBal = Math.max(4, Math.round(t.w / 0.5));
+for (let i = 0; i <= nBal; i++) {
+  const px = t.x - t.w/2 + (t.w / nBal) * i;
+  if (Math.abs(px - exitX) < exitW/2 + 0.05) continue;
+  box(.06, railH, .06, matFrame, px, fh + railH/2 + .1, railZ, gHouse);
+}
+
+// ступени: от настила (0.6 м) к земле (0) — nRisers подъёмов, nRisers-1 проступей
+for (let i = 1; i < nRisers; i++) {
+  const topY   = deckTop - riserH * i;        // 0.4, 0.2
+  const zStart = railZ + treadD * (i - 1);
+  box(exitW, topY, treadD, matDeck, exitX, topY/2, zStart + treadD/2, gHouse);
+}
+
+  // НАВЕС — продолжение южного ската (та же плоскость)
+  if (t.canopy && t.canopy.covered) {
+  const yEave = yFloor + wh;               // карниз
+  const span = D;
+  const rise = DATA.roofH;
+
+  // угол навеса: либо продолжение ската, либо свой
+  const ang = t.canopy.inheritRoofSlope
+    ? Math.atan2(rise, span / 2)
+    : (t.canopy.angle ?? 0.15);
+
+  const slopeLen = t.d + 0.15;                // вынос навеса = глубина террасы
+
+    // геометрически: плоскость навеса — продолжение южного ската.
+    // Южный скат идёт от конька (z=0) к южному карнизу (z=+D/2), затем дальше на t.d.
+    // Навес — прямоугольная плита, наклонённая на -ang (южный скат «вниз» к югу).
+    const slab = new THREE.Mesh(
+      new THREE.BoxGeometry(t.w, .14, slopeLen + .3),
+      matRoof
+    );
+    // позиция по центру выноса
+    const zCenter = t.z + t.d/2 + .1;
+    // высота в этой точке: линия ската y = yEave + (D/2 - z)*tan(ang) для z>D/2 уходит ниже карниза
+    // при z = zCenter высота навеса:
+    const yAtZ = yEave - (zCenter - D/2) * Math.tan(ang);
+    slab.position.set(t.x, yAtZ + .12, zCenter);
+    slab.rotation.x = ang;   // наклон вниз к югу
+    slab.castShadow = slab.receiveShadow = true;
+    gHouse.add(slab);
+
+    // опорные стойки навеса по южному краю
+    const slabT = 0.14;                                   // толщина плиты навеса
+    const ySouthAxis = yEave - (t.z + t.d - D/2) * Math.tan(ang); // осевая линия на южном торце
+    const ySouthBottom = ySouthAxis - (slabT / 2) / Math.cos(ang); // нижняя плоскость на южном торце
+    //const ySouth = yEave - (t.z + t.d - D/2) * Math.tan(ang);
+
+    const postTop = ySouthBottom + 0.15;                         // верх стойки = низ плиты, поднимаем верх стоек на 0.15 м 
+    //const postTop = ySouth + 1.8;          // ← поднимаем верх стоек на 0.6 м
+    const postH   = postTop - fh;          // высота стойки от земли до верха
+    for (const px of [t.x - t.w/2 + .1, t.x + t.w/2 - .1]) {
+      box(.12, postH, .12, matFrame, px, (postTop + fh) / 2, t.z + t.d, gHouse);
+    }
+  }
+}
+buildTerrace();
+
+/* ============================================================
+   КРОВЛЯ + ПЕРЕКРЫТИЕ
+   ============================================================ */
+function buildRoof() {
+  const yEave = yFloor + wh;
+  const yRidge = yEave + DATA.roofH;
+  const span = D, rise = DATA.roofH;
+  const slope = Math.sqrt((span / 2) ** 2 + rise ** 2);
+  const ang = Math.atan2(rise, span / 2);
+  const roofLen = W + 1.2;
+
+  const tri = new THREE.Shape();
+  tri.moveTo(-span / 2, 0); tri.lineTo(span / 2, 0); tri.lineTo(0, rise); tri.closePath();
+  const triGeo = new THREE.ExtrudeGeometry(tri, { depth: .3, bevelEnabled: false });
+  for (const sx of [-1, 1]) {
+    const m = new THREE.Mesh(triGeo, matWall);
+    m.rotation.y = Math.PI / 2;
+    m.position.set(sx * (W / 2 - .15), yEave, 0);
+    m.castShadow = m.receiveShadow = true;
+    gRoof.add(m);
+  }
+
+  for (const side of [1, -1]) {
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(roofLen, .18, slope + .5), matRoof);
+    slab.position.set(0, (yEave + yRidge) / 2 + .12, side * (span / 4));
+    slab.rotation.x = side * ang;
+    slab.castShadow = slab.receiveShadow = true;
+    gRoof.add(slab);
+  }
+  box(roofLen, .16, .4, matRoof, 0, yRidge + .1, 0, gRoof);
+
+  // перекрытие
+  const t = .2;
+  box(W, t, t, matFloor, 0, yEave - .1,  D / 2 - t / 2, gUpper);
+  box(W, t, t, matFloor, 0, yEave - .1, -D / 2 + t / 2, gUpper);
+  box(t, t, D - 2 * t, matFloor, -W / 2 + t / 2, yEave - .1, 0, gUpper);
+  box(t, t, D - 2 * t, matFloor,  W / 2 - t / 2, yEave - .1, 0, gUpper);
+  box(W - 2 * t, .12, D - 2 * t, matFloor, 0, yEave - .08, 0, gUpper);
+}
+buildRoof();
+
+/* ============================================================
+   ЛЕСТНИЦА (для 2-этажных)
+   ============================================================ */
+function buildStairs() {
+  const s = DATA.stairs;
+  if (!s) return;
+  const width = s.width || 1.0;
+  const steps = s.steps || 15;
+  const totalH = (DATA.floorHeights || [wh]).reduce((a,b)=>a+b, 0) - (DATA.floorHeights?.[0] || wh);
+  const stepH = totalH / steps;
+  const stepD = (s.run || 2.4) / steps;
+
+  // направление: +Z (по умолчанию)
+  const dir = s.dir || 'z';
+  for (let i = 0; i < steps; i++) {
+    const h = stepH * (i + 1);
+    const off = stepD * i;
+    if (dir === 'z') {
+      box(width, stepH, stepD, matStair, s.x, yFloor + h - stepH/2, s.z + off + stepD/2, gHouse);
+    } else {
+      box(stepD, stepH, width, matStair, s.x + off + stepD/2, yFloor + h - stepH/2, s.z, gHouse);
+    }
+  }
+  // проём в перекрытии
+  if (s.opening) {
+    const o = s.opening;
+    // вырезаем «невидимую» рамку — визуально обозначаем проём цветом фона
+    // (реальный вырез в перекрытии делается на уровне геометрии gUpper)
+  }
+}
+buildStairs();
+
+/* ============================================================
+   ПОДПИСИ КОМНАТ
+   ============================================================ */
+const labelGroup = new THREE.Group();
+gPlan.add(labelGroup);
+const floorLabels = {};
+
+function fmtArea(a) {
+  return new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 }).format(a) + ' м²';
+}
+
+function makeLabel(text, area) {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 160;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = 'rgba(255,255,255,.92)';
+  ctx.strokeStyle = 'rgba(34,37,42,.25)';
+  const r = 26;
+  ctx.beginPath();
+  ctx.moveTo(r, 8); ctx.lineTo(504 - r, 8); ctx.quadraticCurveTo(504, 8, 504, 8 + r);
+  ctx.lineTo(504, 152 - r); ctx.quadraticCurveTo(504, 152, 504 - r, 152);
+  ctx.lineTo(r, 152); ctx.quadraticCurveTo(8, 152, 8, 152 - r);
+  ctx.lineTo(8, 8 + r); ctx.quadraticCurveTo(8, 8, r, 8); ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#22252a';
+  ctx.font = 'bold 40px Segoe UI, Arial';
+  ctx.textAlign = 'center';
+  ctx.fillText(text, 256, 68);
+  ctx.fillStyle = '#6b7280';
+  ctx.font = '32px Segoe UI, Arial';
+  ctx.fillText(area, 256, 120);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false }));
+  spr.scale.set(2.6, .81, 1);
+  return spr;
+}
+
+for (const r of DATA.rooms) {
+  const spr = makeLabel(r.name, fmtArea(r.area));
+  spr.position.set(r.x, yFloor + wh + .5, r.z);
+  spr.renderOrder = 10;
+  labelGroup.add(spr);
+  (floorLabels[r.floor] = floorLabels[r.floor] || []).push(spr);
+
+  const pad = new THREE.Mesh(
+    new THREE.PlaneGeometry(r.w - .3, r.d - .3),
+    new THREE.MeshBasicMaterial({ color: new THREE.Color(r.color), transparent: true, opacity: .55 })
+  );
+  pad.rotation.x = -Math.PI / 2;
+  pad.position.set(r.x, yFloor + .02, r.z);
+  labelGroup.add(pad);
+  floorLabels[r.floor].push(pad);
+}
+
+/* ============================================================
+   ЛЕГЕНДА
+   ============================================================ */
+const legend = document.getElementById('legend');
+for (const r of DATA.rooms) {
+  const s = document.createElement('span');
+  s.innerHTML = `<i class="dot" style="background:${r.color}"></i>${r.name} — ${fmtArea(r.area)}`;
+  legend.appendChild(s);
+}
+
+/* ============================================================
+   ПЕРЕКЛЮЧАТЕЛИ
+   ============================================================ */
+const tabs = document.querySelectorAll('.tab');
+const floorSwitch = document.getElementById('floorSwitch');
+const hint = document.getElementById('hint');
+let view = 'house';
+let currentFloor = 0;
+
+for (let f = 0; f < DATA.floors; f++) {
+  const b = document.createElement('button');
+  b.className = 'floor-btn' + (f === 0 ? ' active' : '');
+  b.dataset.floor = f;
+  b.textContent = (f + 1) + ' этаж';
+  floorSwitch.appendChild(b);
+}
+
+function applyFloorFilter(f) {
+  currentFloor = f;
+  for (const [fl, arr] of Object.entries(floorLabels))
+    arr.forEach(o => o.visible = +fl === f);
+  // сваи видны только в планировке
+  gPiles.visible = (view === 'plan');
+}
+
+function setView(v) {
+  view = v;
+  tabs.forEach(t => t.classList.toggle('active', t.dataset.view === v));
+  const isHouse = v === 'house';
+  gRoof.visible = isHouse;
+  gUpper.visible = isHouse;
+  gPlan.visible = !isHouse;
+  gPiles.visible = !isHouse;
+  legend.classList.toggle('show', !isHouse);
+  floorSwitch.classList.toggle('show', !isHouse);
+  hint.textContent = isHouse
+    ? 'Поверните модель: перетащите мышью'
+    : 'Вид сверху: планировка без крыши и перекрытий';
+  if (!isHouse) {
+    camera.position.set(0, 30, 12);
+    controls.target.set(0, fh, 0);
+    applyFloorFilter(currentFloor);
+  } else {
+    camera.position.set(14, 11, 16);
+    controls.target.set(0, 2, 0);
+  }
+  controls.update();
+}
+tabs.forEach(t => t.addEventListener('click', () => setView(t.dataset.view)));
+
+document.querySelectorAll('.floor-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.floor-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    applyFloorFilter(+b.dataset.floor);
+  });
+});
+
+/* цвета */
+const wallSwatch = document.getElementById('wallSwatch');
+const roofSwatch = document.getElementById('roofSwatch');
+function syncSwatches() {
+  wallSwatch.style.background = '#' + matWall.color.getHexString();
+  roofSwatch.style.background = '#' + matRoof.color.getHexString();
+}
+document.getElementById('wallColor').addEventListener('change', e => {
+  matWall.color.set(e.target.value); syncSwatches();
+});
+document.getElementById('roofColor').addEventListener('change', e => {
+  matRoof.color.set(e.target.value); syncSwatches();
+});
+syncSwatches();
+
+let hinted = false;
+controls.addEventListener('start', () => {
+  if (!hinted) { hinted = true; hint.style.opacity = '0'; }
+});
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+}
+window.addEventListener('resize', resize);
+resize();
+setView('house');
+
+let t0 = performance.now();
+function loop(now) {
+  requestAnimationFrame(loop);
+  if (!hinted && view === 'house') {
+    const dt = (now - t0) / 1000;
+    const r = Math.hypot(camera.position.x, camera.position.z);
+    const a = Math.atan2(camera.position.z, camera.position.x) + dt * .18;
+    camera.position.x = Math.cos(a) * r;
+    camera.position.z = Math.sin(a) * r;
+    t0 = now;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

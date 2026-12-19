@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Визард сбора данных — бриф Ф0</title>
+<link rel="stylesheet" href="css/wizard.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="logo"><span class="logo-mark">◈</span>
+      <span>Визард брифа<small>сбор данных Ф0 · 8 этапов</small></span>
+    </div>
+    <div class="progress" id="progress" aria-label="Прогресс"></div>
+    <button class="btn ghost small" id="btnJson" title="Скачать черновик состояния">JSON</button>
+  </div>
+</header>
+
+<main id="app"><!-- экраны рисует js/wizard.js --></main>
+
+<footer class="foot">
+  <div class="foot-in" id="nav"><!-- навигация Назад/Вперёд --></div>
+</footer>
+
+<input type="file" id="jsonImport" accept="application/json,.json" hidden>
+
+<script type="module" src="js/wizard.js"></script>
+</body>
+</html>

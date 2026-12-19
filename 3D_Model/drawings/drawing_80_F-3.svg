@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -7 12.5 8" width="900"
+     font-family="Arial, sans-serif">
+  <style>
+    .wall{fill:#e8dcc8;stroke:#1a1a1a;stroke-width:.025}
+    .roofline{stroke:#5a4a44;stroke-width:.1;fill:none}
+    .rooffill{fill:#5a4a44;stroke:#1a1a1a;stroke-width:.025}
+    .ridge{fill:#3f3330;stroke:#1a1a1a;stroke-width:.02}
+    .win{fill:#bcd8e8;stroke:#1a1a1a;stroke-width:.025}
+    .deck{fill:#b99a6b;stroke:#1a1a1a;stroke-width:.025}
+    .base{fill:#9a9a94;stroke:#1a1a1a;stroke-width:.025}
+    .floor{fill:#d8c7a8;stroke:#1a1a1a;stroke-width:.025}
+    .ground{fill:#ebe3d3}
+    .post{stroke:#6b4f33;stroke-width:.06;fill:none}
+    .ol{stroke:#1a1a1a;stroke-width:.025;fill:none}
+    .dim{stroke:#888;stroke-width:.012;fill:none}
+    .t{font-size:.16px;fill:#333}
+    .ts{font-size:.12px;fill:#555}
+    .ttl{font-size:.24px;font-weight:700;fill:#111}
+  </style>
+
+  <!-- Вид с запада: x = z-координата (слева север = -z, справа юг = +z) -->
+
+  <rect x="-5" y="0" width="12.5" height="1.3" class="ground"/>
+  <line x1="-5" y1="0" x2="7.5" y2="0" class="ol"/>
+
+  <!-- сваи под северной/южной стенами (штрих) -->
+  <g stroke="#888" stroke-width=".015" stroke-dasharray=".1 .06" fill="none">
+    <line x1="-4" y1="0" x2="-4" y2="1.8"/>
+    <line x1="4"  y1="0" x2="4"  y2="1.8"/>
+  </g>
+
+  <!-- ростверк -->
+  <rect x="-4.15" y="-0.4" width="8.3" height="0.4" class="base"/>
+  <!-- пол -->
+  <rect x="-4" y="-0.65" width="8" height="0.25" class="floor"/>
+
+  <!-- стена (прямоугольник) -->
+  <rect x="-4" y="-3.45" width="8" height="2.8" class="wall"/>
+
+  <!-- фронтон (треугольник) -->
+  <polygon points="-4,-3.45 4,-3.45 0,-6.05" class="wall"/>
+
+  <!-- скаты кровли (линии) — с учётом свесов -->
+  <line x1="-4.4" y1="-3.19" x2="0" y2="-6.05" class="roofline"/>
+  <line x1="0" y1="-6.05" x2="4.4" y2="-3.19" class="roofline"/>
+  <line x1="-4" y1="-3.45" x2="4" y2="-3.45" class="ol"/>
+
+  <!-- конёк -->
+  <rect x="-0.2" y="-6.25" width="0.4" height="0.2" class="ridge"/>
+
+  <!-- окно (z = -1.7 … -0.3) -->
+  <rect x="-1.7" y="-3.05" width="1.4" height="1.4" class="win"/>
+  <line x1="-1.0" y1="-3.05" x2="-1.0" y2="-1.65" class="ol"/>
+
+  <!-- терраса: настил (z = 4.05 … 6.05) -->
+  <rect x="4.05" y="-0.6" width="2.0" height="0.2" class="deck"/>
+
+  <!-- вертикальная стойка навеса (z=6.0) — от 0.4, штрих до земли -->
+  <line x1="6.0" y1="-0.4" x2="6.0" y2="-3.06" class="post"/>
+  <line x1="6.0" y1="-0.4" x2="6.0" y2="0" class="post" stroke-dasharray=".08 .06"/>
+
+  <!-- навес: верх у стены 3.45 (вровень со стеной), кромка 3.10/2.96 — наклон 8,6° -->
+  <polygon points="4,-3.45 6.33,-3.10 6.33,-2.96 4,-3.31" class="rooffill"/>
+
+  <!-- размеры -->
+  <g class="dim">
+    <line x1="-4" y1="0.45" x2="4" y2="0.45"/>
+    <line x1="-4" y1="0.38" x2="-4" y2="0.52"/>
+    <line x1="4" y1="0.38" x2="4" y2="0.52"/>
+    <line x1="-4.6" y1="0" x2="-4.6" y2="-6.05"/>
+    <line x1="-4.67" y1="0" x2="-4.53" y2="0"/>
+    <line x1="-4.67" y1="-3.45" x2="-4.53" y2="-3.45"/>
+    <line x1="-4.67" y1="-6.05" x2="-4.53" y2="-6.05"/>
+    <line x1="4.2" y1="0.7" x2="6.32" y2="0.7"/>
+    <line x1="4.2" y1="0.63" x2="4.2" y2="0.77"/>
+    <line x1="6.32" y1="0.63" x2="6.32" y2="0.77"/>
+  </g>
+
+  <text x="0" y="0.65" text-anchor="middle" class="t">8 000</text>
+  <text x="-4.8" y="-1.7" text-anchor="middle" class="t" transform="rotate(-90 -4.8 -1.7)">3 450</text>
+  <text x="-4.8" y="-4.7" text-anchor="middle" class="t" transform="rotate(-90 -4.8 -4.7)">6 050</text>
+  <text x="5.25" y="0.95" text-anchor="middle" class="t">2 270</text>
+
+  <text x="0" y="-6.5" text-anchor="middle" class="ttl">Фасад 3-3. Западный</text>
+  <text x="-1.0" y="-1.4" text-anchor="middle" class="ts">окно 1400</text>
+  <text x="0" y="-3.1" text-anchor="middle" class="ts">фронтон</text>
+  <text x="5.1" y="-0.85" text-anchor="middle" class="ts">настил</text>
+  <text x="5.15" y="-2.7" text-anchor="middle" class="ts">навес 8,6°</text>
+</svg>
